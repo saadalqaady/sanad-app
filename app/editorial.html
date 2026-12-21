@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>الحبر</title>
+<link rel="stylesheet" href="th/core.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#f1ece2}
+body{font-family:Plex,sans-serif;color:#1b1814;
+  --ink:#1b1814;--paper:#f1ece2;--acc:#c2491b;--mut:#857d70;--hair:rgba(27,24,20,.16);
+  --cm-bg:#f4efe6;--cm-tx:#1b1814;--cm-mut:#857d70;--cm-ac:#1b1814;--cm-act:#f4efe6;--cm-card:rgba(27,24,20,.06);--cm-ln:rgba(27,24,20,.14);--cm-font:Plex;--cm-dfont:Amiri;--cm-dw:700;--cm-r:6px}
+body #cm-sheet{box-shadow:0 40px 90px rgba(40,30,20,.35),inset 0 0 0 1px rgba(27,24,20,.2)}
+body #cm-scrim{background:rgba(40,30,20,.35)}
+.paper{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 35% 55%,#f8f4ec 0%,#f1ece2 55%,#e6dfd0 100%)}
+.grain{position:absolute;inset:0;opacity:.35;background-image:radial-gradient(rgba(60,40,20,.08) 1px,transparent 1px);background-size:5px 5px}
+.mast{position:absolute;right:56px;left:56px;top:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.mast .nm{display:flex;align-items:flex-end;gap:22px;min-width:0}
+.mast h1{font-family:'Aref Ruqaa',Amiri,Georgia,serif;font-weight:700;font-size:86px;line-height:.95;white-space:nowrap}
+.mast .sub{padding-bottom:12px;font-size:15px;color:var(--mut);line-height:1.65;white-space:nowrap}
+.mast .sub b{color:var(--ink);font-weight:500}
+.mast .dt{padding-bottom:12px;text-align:left;font-size:15px;color:var(--mut);line-height:1.65;white-space:nowrap}
+.mast .dt b{color:var(--ink);font-weight:500}
+.rule{position:absolute;right:56px;left:56px;top:140px;height:5px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.line{position:absolute;right:56px;left:56px;top:150px;height:44px;display:flex;align-items:center;gap:0;border-bottom:1px solid var(--hair);font-size:16px}
+.line .pi{display:flex;align-items:baseline;gap:8px;padding:0 16px;height:100%;align-items:center;border-left:1px solid var(--hair);color:var(--mut)}
+.line .pi b{font-family:Amiri;font-size:21px;font-weight:400;color:var(--ink)}
+.line .pi.on{background:var(--ink);color:#f3b08f}
+.line .pi.on b{color:var(--paper)}
+.line .pi.on em{font-style:normal;color:var(--paper);opacity:.75;font-size:14px}
+.line .lab{margin-inline-start:auto;color:var(--acc);font-weight:600;letter-spacing:2px;font-size:13px;padding-inline-end:4px}
+.time{position:absolute;left:58px;top:196px;display:flex;align-items:flex-start;gap:16px}
+.time .hm{font-family:Amiri,serif;line-height:1;letter-spacing:-4px;color:var(--ink)}
+.time .ap{margin-top:30%;writing-mode:vertical-rl;font-size:15px;letter-spacing:4px;color:var(--acc);font-weight:500}
+.car{position:absolute;filter:contrast(1.04) saturate(.9)}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(ellipse at center,rgba(40,30,20,.36),transparent 70%)}
+.cap{position:absolute;left:58px;font-size:14px;color:var(--mut);line-height:1.6;text-align:left}
+.cap b{color:var(--ink);font-weight:600}
+.col{position:absolute;right:56px;top:214px;width:440px}
+.kick{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;color:var(--acc);font-weight:600}
+.kick:after{content:"";flex:1;height:1px;background:rgba(194,73,27,.35)}
+.st{display:flex;align-items:flex-end;gap:16px;width:100%;padding:13px 0;border-top:1px solid var(--hair);text-align:right}
+.st:first-of-type{margin-top:8px}
+.st .l{flex:1}
+.st .l b{display:block;font-size:17px;font-weight:600}
+.st .l span{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.st .tr{margin-top:10px;height:2px;background:rgba(27,24,20,.1)}
+.st .tr i{display:block;height:100%;background:var(--ink)}
+.st .n{font-family:Amiri,serif;font-size:70px;line-height:.8;white-space:nowrap}
+.st .n small{font-size:28px;color:var(--acc);margin-inline-start:4px}
+.st.low .n{color:var(--acc)}
+.quote{margin-top:20px;padding:20px 24px 18px;background:var(--ink);color:var(--paper);border-right:6px solid var(--acc)}
+.quote p{font-family:Amiri,serif;font-size:25px;line-height:1.55}
+.quote .ft{margin-top:12px;display:flex;align-items:center;gap:10px}
+.quote .by{font-size:14px;font-weight:600;color:#f3b08f}
+.quote .ft .sp{flex:1}
+.quote button{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;font-size:15px;font-weight:600}
+.quote .b1{background:var(--paper);color:var(--ink)}
+.quote .b2{box-shadow:inset 0 0 0 1px rgba(241,236,226,.35);color:var(--paper)}
+.idx{position:absolute;right:56px;left:56px;bottom:24px;display:flex;border-top:2px solid var(--ink);border-bottom:1px solid rgba(27,24,20,.3)}
+.ix{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:70px;padding:0 18px;border-left:1px solid var(--hair);text-align:right}
+.ix:last-child{border-left:0}
+.ix em{font-style:normal;font-family:Amiri;font-size:21px;color:var(--acc)}
+.ix span{font-size:17px;font-weight:500;white-space:nowrap}
+.ix .ic{margin-inline-start:auto;opacity:.55}
+.ix.live{background:var(--ink);color:var(--paper)}
+.ix.live em{color:#f3b08f}
+.ix.live .ic{opacity:.9}
+body.compact .ix{padding:0 12px}
+body.compact .ix .ic{display:none}
+body.compact .mast .sub{display:none}
+body.narrow .col{width:400px}
+body.narrow .line .pi{padding:0 10px}
+body.narrow .line .lab{display:none}
+/* شاشات صغيرة */
+body.small .mast{top:18px}
+body.small .mast h1{font-size:62px}
+body.small .mast .dt{font-size:16px;padding-bottom:6px}
+body.small .rule{top:96px}
+body.small .line{top:106px;height:48px;font-size:17px}
+body.small .line .pi b{font-size:23px}
+body.small .idx{bottom:14px}
+body.small .ix{flex:0 0 auto;height:76px;padding:0 16px;gap:8px}
+body.small .ix span{font-size:18px}
+body.small .ix em{font-size:20px}
+body.small .ix .ic{display:none}
+body.small .st .l b{font-size:19px}
+body.small .st .l span{font-size:15px}
+body.small .st .n{font-size:56px}
+body.small .st{padding:10px 0}
+body.small .kick{font-size:15px}
+body.small .quote p{font-size:23px}
+body.small .quote button{font-size:17px;height:48px}
+body.tiny .mast .sub{display:none}
+</style>
+</head>
+<body>
+<div class="stage" id="st">
+  <div class="paper"></div><div class="grain"></div>
+  <div class="mast">
+    <div class="nm"><h1 id="carN"></h1><div class="sub" id="sub"></div></div>
+    <div class="dt" id="dt"></div>
+  </div>
+  <div class="rule"></div>
+  <button class="line" id="line"></button>
+  <div class="time" id="time"><div class="hm" id="hm"></div><div class="ap" id="ap"></div></div>
+  <div class="shadow" id="shadow"></div>
+  <img class="car" id="car" src="data:," alt="">
+  <div class="col">
+    <div class="kick">حالة اليوم</div>
+    <div id="stats"></div>
+    <div class="quote"><p id="qT"></p><div class="ft"><span class="by" id="qBy">— سند</span><span class="sp"></span><button class="b2" id="qMic"></button><button class="b1" id="qAct"></button></div></div>
+  </div>
+  <div class="idx" id="idx"></div>
+</div>
+<script>window.CM_T='x';</script>
+<script src="th/core.js"></script>
+<script>
+(function(){
+var E=CM.E,A=function(s){return CM.n(s,true);};
+CM.stage(E('st'),900,1200,{minS:.72});
+
+function layout(){
+  var W=CM.W,H=CM.H,sm=document.body.classList.contains('small'),tiny=document.body.classList.contains('tiny');
+  /* سطر المواقيت: لو ما وسع نخفي الأبعد عن الصلاة الجاية */
+  var ln=E('line'),pis=[].slice.call(ln.querySelectorAll('.pi')),lab=ln.querySelector('.lab'),on=pis.map(function(p){return p.classList.contains('on');}).indexOf(true);
+  pis.forEach(function(p){p.style.display='';});if(lab)lab.style.display='';
+  if(ln.scrollWidth>ln.clientWidth+1&&lab)lab.style.display='none';
+  var ord=pis.map(function(p,i){return i;}).sort(function(a,b){return Math.abs(b-(on<0?0:on))-Math.abs(a-(on<0?0:on));});
+  for(var k=0;k<ord.length-2&&ln.scrollWidth>ln.clientWidth+1;k++)pis[ord[k]].style.display='none';
+  /* العمود: المؤشرات والاقتراح بقدر المساحة فوق الفهرس */
+  var lineB=ln.offsetTop+ln.offsetHeight,idxT=E('idx').offsetTop,col=document.querySelector('.col'),q=col.querySelector('.quote');
+  var colW=tiny?330:(W<1280?400:440);col.style.width=colW+'px';col.style.top=(lineB+(sm?12:20))+'px';
+  q.style.display='';var sts=[].slice.call(E('stats').children);sts.forEach(function(x){x.style.display='';});
+  var cb=function(){return col.offsetTop+col.offsetHeight;};
+  if(cb()>idxT-12)q.style.display='none';
+  for(var n=sts.length-1;n>=0&&cb()>idxT-12;n--)sts[n].style.display='none';
+  col.querySelector('.kick').style.display=sts.some(function(x){return x.style.display!=='none';})?'':'none';
+  /* الساعة الكبيرة والسيارة في المساحة الباقية يسار */
+  var avail=W-56-colW-56-(sm?30:60),top0=lineB+(sm?8:2),bot=idxT-(sm?10:34),ah=bot-top0;
+  var fs=Math.round(Math.max(80,Math.min(ah*.78,avail/2.0,380)));
+  E('hm').style.fontSize=fs+'px';E('time').style.top=top0+'px';
+  var cw=Math.round(Math.max(0,Math.min(800,avail*.92,(ah*.72)*900/461))),ch=cw*461/900,left=Math.round(56+(avail-cw)*.45),top=Math.round(bot-ch*.86);
+  var c=E('car');c.style.display=cw<160?'none':'';c.style.width=cw+'px';c.style.left=left+'px';c.style.top=top+'px';
+  var wheel=top+ch*.79,sd=E('shadow');sd.style.display=c.style.display;sd.style.left=(left+cw*.12)+'px';sd.style.top=(wheel-10)+'px';sd.style.width=(cw*.76)+'px';sd.style.height='38px';
+}
+var relay=function(){clearTimeout(relay.t);relay.t=setTimeout(layout,30);};
+CM.on('fit',relay);
+
+var IDX=[['map','الخرائط',CM.askNav],['play','يوتيوب',CM.youtube],['globe','المتصفح',CM.web],['quran','القرآن',function(){CM.open('radio');}],
+  ['mosque','الصلاة',function(){CM.open('prayer');}],['hands','الأذكار',function(){CM.open('athkar');}],['road','الطريق',function(){CM.open('road');}],['phone','عكس الجوال',CM.mirror],['spark','سند',CM.ai],['gear','الإعدادات',function(){CM.open('settings');}]];
+E('idx').innerHTML=IDX.map(function(d,i){return '<button class="ix" data-i="'+i+'"><em>'+A('0'+(i+1))+'</em><span>'+d[1]+'</span><i class="ic">'+CM.ic(d[0],20)+'</i></button>';}).join('');
+[].forEach.call(document.querySelectorAll('.ix'),function(b){CM.tap(b,function(){IDX[+b.getAttribute('data-i')][2]();});});
+CM.fitDock(E('idx'),IDX,'data-i');
+
+function names(){
+  E('carN').textContent=CM.carName();
+  var u=CM.userName(),m=CM.carModel();
+  E('sub').innerHTML='مجلة الطريق اليومية'+(u?' · نسخة '+CM.esc(u):'')+'<br><b>'+CM.esc(m||'—')+'</b>';
+}
+CM.on('names',names);CM.on('car',names);
+
+function minute(){
+  var t=CM.time();E('hm').textContent=A(t.hh+':'+t.mm);E('ap').textContent=t.h12?t.apLong:'';
+  var w=CM.wx;
+  E('dt').innerHTML='<b>'+CM.gDate(null,true,true)+'</b><br>'+CM.hDate(null,true)+(w?' · '+CM.esc(w.city)+' '+A(w.t)+'° '+w.txt:'');
+  var nx=CM.next();
+  E('line').innerHTML=CM.pt.map(function(p){var on=nx&&nx.k===p.k&&p.t.getDate()===nx.t.getDate();
+    return '<span class="pi'+(on?' on':'')+'">'+p.n+' <b>'+CM.hm(p.t,true).replace(/ [صم]$/,'')+'</b>'+(on?'<em>'+CM.inText(nx.min,true)+'</em>':'')+'</span>';}).join('')+
+    '<span class="lab">مواقيت الصلاة · '+CM.esc((CM.place||{}).name||'')+'</span>';
+  quote();
+}
+CM.on('minute',function(){minute();relay();});CM.on('prayers',function(){minute();relay();});CM.on('wx',function(){minute();relay();});
+CM.tap('line',function(){CM.open('prayer');});
+
+var qF=null;
+function quote(){
+  var c=CM.car(),nx=CM.next(),cur=CM.current(),u=CM.userName(),m,a,f;
+  if(c.fuel!==null&&c.fuel<=15){m='الوقود '+A(c.fuel)+'٪ بس'+(u?' يا '+u:'')+'. أدلّك على أقرب محطة؟';a='دلّني';f=function(){CM.nav('محطة وقود');};}
+  else if(cur){m='حان وقت صلاة '+cur.n+'. أدلّك على أقرب مسجد؟';a='مسجد قريب';f=function(){CM.nav('مسجد');};}
+  else if(nx&&nx.min<=25){m='باقي '+CM.inText(nx.min,true).replace('بعد ','')+' على صلاة '+nx.n+'. تبي أقرب مسجد؟';a='مسجد قريب';f=function(){CM.nav('مسجد');};}
+  else if(CM.radio.st.playing){m='يُبث الآن: '+CM.radioName()+'. أزرار الدركسون تتنقّل بين الإذاعات.';a='الإذاعات';f=function(){CM.open('radio');};}
+  else{m=(u?'أهلاً يا '+u+'. ':'')+'تبي أشغّل لك إذاعة القرآن الكريم وأنت في الطريق؟';a='شغّل';f=function(){CM.radioPlay(CM.radio.st.id||(CM.radio.list[0]||{}).id);};}
+  E('qT').textContent=m;E('qAct').textContent=a;qF=f;
+}
+E('qMic').innerHTML=CM.ic('mic',16,2)+'تكلّم';
+CM.tap('qAct',function(){if(qF)qF();});CM.tap('qMic',CM.ai);
+
+function setSt(id,v,unit,sub,pct,low){var b=E(id);b.querySelector('.n').innerHTML=v===null?'--':A(v)+'<small>'+unit+'</small>';
+  b.querySelector('.l span').textContent=sub;b.querySelector('.tr i').style.width=(pct===null?0:Math.max(1,Math.min(100,pct)))+'%';b.className='st'+(low?' low':'');}
+CM.on('car',function(c){
+  renderStats();
+  quote();relay();
+});
+CM.tap('car',function(){CM.open('car');});
+var SUB={fuel:'في الخزّان',battery:'شحن البطارية',range:'حسب قراءة السيارة',speed:'الحين',odo:'إجمالي المسافة',trip:'من بداية المشوار',drive:'من بداية المشوار'},statSig='';
+function renderStats(){
+  var box=E('stats'),L=CM.statList(),sig=L.map(function(x){return x.k;}).join(',');
+  if(sig!==statSig){statSig=sig;
+    box.innerHTML=L.map(function(x){return '<button class="st" id="st_'+x.k+'"><div class="l"><b>'+x.label+'</b><span></span><div class="tr"><i></i></div></div><div class="n">--</div></button>';}).join('');
+    L.forEach(function(x){CM.tap('st_'+x.k,function(){CM.open('car');});});}
+  L.forEach(function(x){var u=x.unit==='%'?'٪':x.unit;setSt('st_'+x.k,x.v,u,x.v===null?'بانتظار السيارة':(x.low&&x.k==='fuel'?'منخفض — عبّي قريباً':SUB[x.k]),x.pct,x.low);});
+}
+CM.on('prefs',function(){renderStats();relay();});
+
+function radio(){var b=document.querySelector('.ix[data-i="3"]');if(b)b.className='ix'+(CM.radio.st.playing?' live':'');quote();}
+CM.on('radio',radio);CM.on('radios',radio);
+
+CM.start();names();layout();setTimeout(layout,400);
+})();
+</script>
+</body>
+</html>

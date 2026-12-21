@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>الشفق</title>
+<link rel="stylesheet" href="th/core.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0a0d22}
+body{font-family:Plex,sans-serif;color:#f2f3ff;--teal:#7cf5df;--vio:#a99bff;--rose:#ff8fb1;--amb:#ffcf7a;
+  --cm-bg:rgba(16,19,46,.9);--cm-tx:#f2f3ff;--cm-mut:rgba(235,238,255,.58);--cm-ac:#7cf5df;--cm-act:#0c1430;--cm-card:rgba(255,255,255,.07);--cm-ln:rgba(255,255,255,.12);--cm-font:Plex;--cm-dw:600}
+.blob{position:absolute;border-radius:50%}
+@keyframes drift{to{transform:translate(60px,30px) scale(1.08)}}
+.b1{right:-160px;top:-220px;width:900px;height:700px;background:radial-gradient(circle,rgba(70,220,200,.5),transparent 65%)}
+.b2{left:-200px;top:120px;width:900px;height:800px;background:radial-gradient(circle,rgba(130,100,255,.5),transparent 65%);animation-delay:-6s}
+.b3{left:40%;bottom:-380px;width:900px;height:700px;background:radial-gradient(circle,rgba(255,120,170,.34),transparent 65%);animation-delay:-11s}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(6,8,22,.55) 100%)}
+.tile{position:relative;overflow:hidden;border-radius:30px;background:linear-gradient(155deg,rgba(40,44,90,.86),rgba(22,26,60,.82));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px rgba(4,6,20,.35);}
+.top{position:absolute;right:32px;left:32px;top:24px;height:64px;display:flex;align-items:center;gap:20px}
+.clk{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+.clk b{font-family:'Readex Pro';font-size:46px;font-weight:300;direction:ltr}
+.clk span{font-size:16px;color:rgba(240,242,255,.62)}
+.ask{flex:1;display:flex;justify-content:center;min-width:0}
+.ask .pill{display:flex;align-items:center;gap:14px;width:min(560px,100%);height:58px;padding:0 8px 0 20px;border-radius:999px}
+.ask .orb{width:40px;height:40px;border-radius:50%;flex:none;background:conic-gradient(from 90deg,var(--teal),var(--vio),var(--rose),var(--teal));box-shadow:0 0 18px rgba(169,155,255,.6)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ask .tx{flex:1;font-size:17px;color:rgba(240,242,255,.66);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ask .mic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14)}
+.wxb{display:none;align-items:center;gap:10px;font-size:15px;color:rgba(240,242,255,.8);white-space:nowrap}
+.wxb b{font-family:'Readex Pro';font-size:26px;font-weight:300}
+.grid{position:absolute;right:32px;left:32px;top:108px;bottom:124px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:20px}
+.leftc{display:grid;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr);gap:20px;min-height:0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;min-height:0}
+/* البطل */
+.hero{display:flex;flex-direction:column;padding:26px 30px 26px}
+.hero .glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 55%,rgba(124,245,223,.18),transparent 70%);pointer-events:none}
+.hh{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hh h2{font-size:40px;font-weight:700;line-height:1.1}
+.hh p{font-size:15px;color:rgba(240,242,255,.55);margin-top:4px}
+.chipS{display:none;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.chipS.ok{display:flex;background:rgba(124,245,223,.14);color:var(--teal)}
+.chipS.bad{display:flex;background:rgba(255,143,177,.16);color:var(--rose)}
+.carw{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.carw img{max-width:96%;max-height:100%;object-fit:contain;filter:drop-shadow(0 22px 30px rgba(0,0,0,.45))}
+.gauges{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px}
+.ring{position:relative;width:124px;height:124px;flex:none}
+.ring svg{position:absolute;inset:0}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .in b{font-family:'Readex Pro';font-size:31px;font-weight:300;line-height:1}
+.ring .in b small{font-size:14px;opacity:.7}
+.ring .in span{font-size:12px;color:rgba(235,238,255,.6);margin-top:4px}
+.rng{flex:1;text-align:center}
+.rng span{font-size:13px;color:rgba(240,242,255,.55)}
+.rng b{display:block;font-family:'Readex Pro';font-size:60px;font-weight:200;line-height:1.05}
+.rng b small{font-size:21px;opacity:.7}
+.qk{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.qk button{height:62px;border-radius:20px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;white-space:nowrap}
+/* الخريطة */
+.map svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.map .hd{position:absolute;right:28px;top:24px}
+.map .hd span{font-size:14px;color:rgba(240,242,255,.55)}
+.map .hd h3{font-size:30px;font-weight:600;margin-top:2px}
+.map .go{position:absolute;right:28px;bottom:24px;display:flex;align-items:center;gap:10px;height:56px;padding:0 26px;border-radius:999px;background:#fff;color:#141634;font-size:17px;font-weight:600}
+.map .near{position:absolute;left:22px;top:22px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.map .near button{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:999px;background:rgba(10,13,34,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:15px;}
+/* الصلاة */
+.pr{padding:22px 24px;display:flex;flex-direction:column;text-align:right;align-items:stretch}
+.pr .k{display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(240,242,255,.55)}
+.pr .nm{font-size:34px;font-weight:700;margin-top:6px}
+.pr .tm{font-family:'Readex Pro';font-size:22px;font-weight:300;color:rgba(240,242,255,.8)}
+.pr .cd{display:inline-flex;margin-top:10px;height:34px;align-items:center;padding:0 14px;border-radius:17px;background:rgba(124,245,223,.16);color:var(--teal);font-size:15px;font-weight:600;width:fit-content}
+.pr .q{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(240,242,255,.7)}
+.pr .q i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,207,122,.14);color:var(--amb)}
+/* الإذاعة */
+.ra{padding:22px 22px;display:flex;flex-direction:column}
+.ra .art{position:absolute;left:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,207,122,.35),transparent 70%)}
+.ra .k{position:relative;display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(240,242,255,.55)}
+.ra .nm{position:relative;font-size:22px;font-weight:600;line-height:1.35;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:right}
+.ra .ctl{position:relative;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:22px;direction:ltr}
+.ra .ctl button{color:rgba(255,255,255,.85)}
+.ra .ctl .pp{width:62px;height:62px;border-radius:50%;background:#fff;color:#141634;display:flex;align-items:center;justify-content:center}
+.dock{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:4px;padding:8px;border-radius:999px}
+.dk{display:flex;align-items:center;gap:10px;height:60px;padding:0 22px;border-radius:999px;color:rgba(240,242,255,.85);font-size:16px;font-weight:500;white-space:nowrap}
+.dk.live{background:rgba(124,245,223,.16);color:var(--teal)}
+body.compact .dk{padding:0 16px;font-size:15px}
+body.narrow:not(.small) .dk span{display:none}
+body.narrow:not(.small) .dk{padding:0 20px}
+body.narrow .map .near button span{display:none}
+body.compact .ring{width:108px;height:108px}
+body.compact .rng b{font-size:50px}
+body.compact .qk button span{display:none}
+body.compact .ask .tx{font-size:15px}
+/* شاشات صغيرة: أقل محتوى بخط أوضح، والزايد في «المزيد» */
+body.small .dock{bottom:14px;border-radius:30px}
+body.small .dk{flex-direction:column;gap:6px;height:auto;width:104px;padding:11px 0 9px;border-radius:22px;font-size:16px;justify-content:center}
+body.small .dk svg{width:28px;height:28px}
+body.small .grid{top:96px;bottom:122px;gap:14px}
+body.small .leftc,body.small .duo{gap:14px}
+body.small .top{top:18px}
+body.small .clk b{font-size:44px}
+body.small .clk span{font-size:17px}
+body.small .ask .tx{font-size:18px}
+body.small .qk,body.small .chipS,body.small .pr .q,body.small .hh p,body.small .map .hd span{display:none!important}
+body.small .hero{padding:20px 24px}
+body.small .hh h2{font-size:32px}
+body.small .ring{width:104px;height:104px}
+body.small .ring .in span{font-size:14px}
+body.small .rng span{font-size:15px}
+body.small .rng b{font-size:48px}
+body.small .pr .k,body.small .ra .k{font-size:16px}
+body.small .pr .nm{font-size:32px}
+body.small .pr .tm{font-size:22px}
+body.small .pr .cd{font-size:16px}
+body.small .ra .nm{font-size:21px}
+body.small .map .near button{height:50px;font-size:17px}
+body.small .map .go{font-size:18px;height:58px}
+body.tiny .map{display:none}
+body.tiny .leftc{grid-template-rows:minmax(0,1fr)}
+body.tiny .clk span{display:none}
+body.tiny .wxb span{display:none}
+
+/* ===== زجاج ===== */
+.dock{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 55%,rgba(255,255,255,.07)),rgba(20,22,52,.34);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.12),0 22px 54px rgba(0,0,0,.4)}
+.dk{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.dk.live{background:linear-gradient(180deg,rgba(124,245,223,.3),rgba(124,245,223,.08));box-shadow:inset 0 1px 0 rgba(220,255,248,.55),inset 0 0 0 1px rgba(124,245,223,.35)}
+.tile{background:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.05)),linear-gradient(155deg,rgba(40,44,90,.66),rgba(22,26,60,.6));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.11),0 30px 60px rgba(4,6,20,.35)}
+.qk button{background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 0 0 1px rgba(255,255,255,.1)}
+
+</style>
+</head>
+<body>
+<div class="stage" id="st">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vig"></div>
+  <div class="top">
+    <div class="clk"><b id="hm"></b><span id="dd"></span></div>
+    <div class="ask"><button class="pill tile" id="ask"><span class="orb"></span><span class="tx" id="askT"></span><span class="mic" id="askM"></span></button></div>
+    <div class="wxb" id="wx"></div>
+  </div>
+  <div class="grid">
+    <div class="tile hero" id="hero">
+      <div class="glow"></div>
+      <div class="hh"><div><h2 id="carN"></h2><p id="carM"></p></div><div class="chipS" id="chipS"></div></div>
+      <button class="carw" id="carw"><img src="data:," alt=""></button>
+      <div class="gauges">
+        <!-- تُرسم حسب اختيارك من الإعدادات -->
+      </div>
+      <div class="qk">
+        <button id="qD"></button><button id="qF"></button><button id="qC"></button><button id="qM"></button>
+      </div>
+    </div>
+    <div class="leftc">
+      <div class="tile map">
+        <svg class="bg" viewBox="0 0 760 380" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="rt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7cf5df"/><stop offset="1" stop-color="#a99bff"/></linearGradient></defs>
+          <path d="M-20 210 C120 190 220 230 360 200 S600 150 780 170" stroke="rgba(255,255,255,.10)" stroke-width="14" fill="none"/>
+          <path d="M120 -10 C140 80 120 160 160 260 S220 360 210 420" stroke="rgba(255,255,255,.08)" stroke-width="10" fill="none"/>
+          <path d="M420 -10 C430 90 470 140 460 230 S500 360 560 420" stroke="rgba(255,255,255,.08)" stroke-width="10" fill="none"/>
+          <path d="M-20 90 L780 60M-20 320 L780 300M300 -10 L280 420M620 -10 L640 420" stroke="rgba(255,255,255,.05)" stroke-width="6"/>
+          <path d="M-20 150 L780 120M-20 260 L780 250M60 -10 L40 420M540 -10 L560 420" stroke="rgba(255,255,255,.03)" stroke-width="3"/>
+          <path d="M190 330 C200 270 170 230 240 210 S370 200 410 175 S470 140 500 116" stroke="url(#rt)" stroke-width="7" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 8px rgba(124,245,223,.7))"/>
+          <circle cx="190" cy="330" r="16" fill="rgba(124,245,223,.25)"/><circle cx="190" cy="330" r="8" fill="#7cf5df" stroke="#0a0d22" stroke-width="3"/>
+          <circle cx="500" cy="116" r="22" fill="rgba(169,155,255,.25)"/><circle cx="500" cy="116" r="10" fill="#fff" stroke="#a99bff" stroke-width="4"/>
+        </svg>
+        <div class="hd"><span id="hello"></span><h3>وين رايح؟</h3></div>
+        <div class="near" id="near"></div>
+        <button class="go" id="go"></button>
+      </div>
+      <div class="duo">
+        <button class="tile pr" id="pr"></button>
+        <div class="tile ra"><div class="art"></div>
+          <button class="k" id="raK"></button>
+          <button class="nm" id="raN"></button>
+          <div class="ctl"><button id="raP"></button><button class="pp" id="raT"></button><button id="raX"></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dock tile" id="dock"></div>
+</div>
+<script>window.CM_T='x';</script>
+<script src="th/core.js"></script>
+<script>
+(function(){
+var E=CM.E,ic=CM.ic;
+CM.stage(E('st'),900,1200,{minS:.72});
+
+function ring(id,pct,color,label,v){
+  var r=54,c=2*Math.PI*r,d=(pct===null?0:Math.max(0,Math.min(100,pct)))*c/100;
+  E(id).innerHTML='<svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="54" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="8"/>'+
+    '<circle cx="64" cy="64" r="54" fill="none" stroke="'+color+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+d.toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 64 64)" style="filter:drop-shadow(0 0 6px '+color+')"/></svg>'+
+    '<div class="in"><b>'+(v===null?'--':CM.n(v)+'<small>%</small>')+'</b><span>'+label+'</span></div>';
+}
+E('askM').innerHTML=ic('mic',20);
+E('qD').innerHTML=ic('car',20)+'<span>التفاصيل</span>';E('qF').innerHTML=ic('fuel',20)+'<span>محطة وقود</span>';
+E('qC').innerHTML=ic('plug',20)+'<span>شاحن قريب</span>';E('qM').innerHTML=ic('phone',20)+'<span>عكس الجوال</span>';
+E('go').innerHTML=ic('search',20,2)+'ابحث عن وجهة';
+var NEAR=[['fuel','محطة وقود'],['mosque','مسجد'],['coffee','قهوة'],['food','مطعم']];
+E('near').innerHTML=NEAR.map(function(n,i){return '<button data-n="'+i+'">'+ic(n[0],18)+'<span>'+n[1]+'</span></button>';}).join('');
+[].forEach.call(document.querySelectorAll('[data-n]'),function(b){CM.tap(b,function(){CM.nav(NEAR[+b.getAttribute('data-n')][1]);});});
+CM.tap('go',CM.askNav);CM.tap('qD',function(){CM.open('car');});CM.tap('carw',function(){CM.open('car');});
+var RCOL={fuel:'#ffcf7a',battery:'#7cf5df',speed:'#ff9ec7'},RSUB={range:'حسب قراءة السيارة',odo:'إجمالي المسافة',trip:'من بداية المشوار',drive:'من بداية المشوار',speed:'الحين'},statSig='';
+function renderStats(){
+  var box=document.querySelector('.gauges'),L=CM.statList(),sig=L.map(function(x){return x.k;}).join(',');
+  if(sig!==statSig){statSig=sig;
+    box.innerHTML=L.map(function(x){return x.unit==='%'?'<button class="ring" id="g_'+x.k+'"></button>':'<button class="rng" id="g_'+x.k+'"><span>'+x.label+'</span><b>--</b><span>'+(RSUB[x.k]||'')+'</span></button>';}).join('');
+    L.forEach(function(x){CM.tap('g_'+x.k,function(){CM.open('car');});});}
+  L.forEach(function(x){
+    if(x.unit==='%')ring('g_'+x.k,x.v,RCOL[x.k]||'#9fb4ff',x.label,x.v);
+    else E('g_'+x.k).querySelector('b').innerHTML=x.v===null?'--':CM.n(x.v)+'<small> '+x.unit+'</small>';
+  });
+}
+CM.on('prefs',renderStats);
+CM.tap('qF',function(){CM.nav('محطة وقود');});CM.tap('qC',function(){CM.nav('محطة شحن سيارات كهربائية');});CM.tap('qM',CM.mirror);
+CM.tap('ask',CM.ai);
+
+var DOCK=[['map','الخرائط',CM.askNav],['play','يوتيوب',CM.youtube],['globe','المتصفح',CM.web],['quran','القرآن',function(){CM.open('radio');},'q'],
+  ['mosque','الصلاة',function(){CM.open('prayer');}],['hands','الأذكار',function(){CM.open('athkar');}],['road','الطريق',function(){CM.open('road');}],['spark','سند',CM.ai],['gear','الإعدادات',function(){CM.open('settings');}]];
+E('dock').innerHTML=DOCK.map(function(d,i){return '<button class="dk" data-d="'+i+'"'+(d[3]?' id="dkQ"':'')+'>'+ic(d[0],22)+'<span>'+d[1]+'</span></button>';}).join('');
+[].forEach.call(document.querySelectorAll('.dk'),function(b){CM.tap(b,function(){DOCK[+b.getAttribute('data-d')][2]();});});
+CM.fitDock(E('dock'),DOCK,'data-d');
+
+function minute(){
+  var t=CM.time();E('hm').textContent=CM.n(t.hh+':'+t.mm);
+  E('dd').textContent=(t.h12?t.apLong+' · ':'')+CM.gDate()+' · '+CM.hDate();
+  var nx=CM.next(),cur=CM.current();
+  E('pr').innerHTML='<div class="k">'+ic('mosque',18)+(cur?'دخل الوقت':'الصلاة القادمة')+'</div>'+
+    (cur?'<div class="nm">'+cur.n+'</div><div class="tm">'+CM.hm(cur.t)+'</div><div class="cd">حان الآن</div>':
+     nx?'<div class="nm">'+nx.n+'</div><div class="tm">'+CM.hm(nx.t)+'</div><div class="cd">'+CM.inText(nx.min)+'</div>':'')+
+    '<div class="q"><i>'+ic('compass',20)+'</i>القبلة '+CM.n(Math.round(CM.qibla(CM.place)))+'° · '+CM.dirName(CM.qibla(CM.place))+'</div>';
+  ask();hello();
+}
+CM.on('minute',minute);CM.on('prayers',minute);
+CM.tap('pr',function(){CM.open('prayer');});
+
+function hello(){E('hello').textContent=CM.greet();E('carN').textContent=CM.carName();var m=CM.carModel();E('carM').textContent=(m&&m!==CM.carName())?m:'';}
+CM.on('names',hello);
+
+function ask(){
+  var c=CM.car(),nx=CM.next(),m;
+  if(c.fuel!==null&&c.fuel<=15)m='الوقود '+CM.n(c.fuel)+'% — قل «ودّني لأقرب محطة»';
+  else if(nx&&nx.min<=25)m='باقي '+CM.inText(nx.min).replace('بعد ','')+' على '+nx.n+' — قل «وين أقرب مسجد؟»';
+  else m='اسأل سند… «شغّل إذاعة القرآن» أو «كيف الجو؟»';
+  E('askT').textContent=m;
+}
+
+CM.on('wx',function(w){var b=E('wx');b.style.display='flex';b.innerHTML=ic(w.icon,24,1.7)+'<b>'+CM.n(w.t)+'°</b><span>'+CM.esc(w.city)+'</span>';});
+
+CM.on('car',function(c){
+  renderStats();
+  var s=E('chipS');
+  if(c.low===true){s.className='chipS bad';s.innerHTML=ic('fuel',15,2.2)+'الطاقة منخفضة';}
+  else if(c.low===false){s.className='chipS ok';s.innerHTML=ic('check',15,2.4)+'مستوى الطاقة جيد';}
+  else s.className='chipS';
+  hello();ask();
+});
+
+function radio(){
+  var st=CM.radio.st;
+  E('raK').innerHTML=(st.playing?'<i class="cm-eq"><b></b><b></b><b></b></i>':ic('quran',18))+(st.buffering?'يتحمّل…':st.playing?'يُبث الآن':'إذاعات القرآن الكريم');
+  E('raN').textContent=CM.radioName();
+  E('raT').innerHTML=ic(st.playing?'pause':'playf',24,2.2);E('raP').innerHTML=ic('prev',26);E('raX').innerHTML=ic('next',26);
+  var q=E('dkQ');if(q)q.className='dk'+(st.playing?' live':'');
+}
+CM.on('radio',radio);CM.on('radios',radio);
+CM.tap('raT',CM.radioToggle);CM.tap('raP',CM.radioPrev);CM.tap('raX',CM.radioNext);
+CM.tap('raN',function(){CM.open('radio');});CM.tap('raK',function(){CM.open('radio');});
+
+CM.start();
+})();
+</script>
+</body>
+</html>

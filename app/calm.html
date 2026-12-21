@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>سند</title>
+<link rel="stylesheet" href="th/core.css">
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(f2/plex-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F;font-display:swap}
+@font-face{font-family:Plex;font-weight:400;src:url(f2/plex-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF;font-display:swap}
+@font-face{font-family:Plex;font-weight:500;src:url(f2/plex-arabic-500.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F;font-display:swap}
+@font-face{font-family:Plex;font-weight:500;src:url(f2/plex-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF;font-display:swap}
+@font-face{font-family:Plex;font-weight:600;src:url(f2/plex-arabic-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F;font-display:swap}
+@font-face{font-family:Plex;font-weight:600;src:url(f2/plex-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Plex,sans-serif;font-weight:400;color:var(--tx);background:var(--bg);overflow-x:hidden;transition:background .5s,color .5s;
+  --bg:#101826;--bg2:#17233a;--tx:#e9eef7;--mut:#93a1b8;--ac:#9dc0ff;--card:rgba(255,255,255,.06);--ln:rgba(255,255,255,.09);
+  --cm-bg:var(--bg);--cm-tx:var(--tx);--cm-mut:var(--mut);--cm-ac:var(--ac);--cm-act:#111a28;--cm-card:var(--card);--cm-ln:var(--ln);--cm-font:Plex}
+body[data-th=forest]{--bg:#0f1a17;--bg2:#17302a;--ac:#9fdcb9;--mut:#8fa69d}
+body[data-th=sand]{--bg:#1a1612;--bg2:#2e241a;--ac:#e8c592;--mut:#a89c8c}
+body[data-th=lilac]{--bg:#15132a;--bg2:#272247;--ac:#c9b8ff;--mut:#9c97b8}
+body[data-th=day]{--bg:#f1ede6;--bg2:#e2e8f1;--tx:#26303d;--mut:#77828f;--ac:#4f7ab8;--card:rgba(255,255,255,.62);--ln:rgba(0,0,0,.07)}
+input,button{font-family:inherit}
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(120vw 90vh at 50% 108%,var(--bg2) 0%,var(--bg) 62%)}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center;display:none}
+body.wp .photo{display:block}
+body.wp .photo:after{content:"";position:absolute;inset:0;background:rgba(8,12,20,.5)}
+
+.wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:26px calc(40px + var(--cm-ir,0px)) 24px calc(40px + var(--cm-il,0px))}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.clock{font-size:84px;font-weight:400;line-height:1;direction:ltr;display:flex;align-items:baseline;gap:2px}
+.clock i{font-style:normal;color:var(--ac);animation:soft 2.4s ease-in-out infinite}
+.clock small{font-size:22px;color:var(--mut);margin-left:10px}
+@keyframes soft{50%{opacity:.35}}
+.date{font-size:20px;color:var(--mut);margin-top:10px}
+.hi{text-align:left}
+.hi b{display:block;font-size:30px;font-weight:500}
+.chipw{display:inline-flex;align-items:center;gap:8px;margin-top:10px;height:48px;padding:0 20px;border-radius:24px;background:var(--card);border:1px solid var(--ln);font-size:19px;color:var(--mut)}
+
+.mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.carBox{width:min(50vw,66vh)}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.carBox svg{width:100%;display:block;overflow:visible}
+.wh{transform-box:fill-box;transform-origin:center;animation:roll 1.1s linear infinite;animation-play-state:paused}
+.run .wh{animation-play-state:running}
+@keyframes roll{to{transform:rotate(-360deg)}}
+.road{stroke-dasharray:26 22;animation:road .9s linear infinite;animation-play-state:paused}
+.run .road{animation-play-state:running}
+@keyframes road{to{stroke-dashoffset:-48}}
+.lamp{}
+.shots{position:relative;width:100%;aspect-ratio:900/461}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s ease;filter:drop-shadow(0 20px 18px rgba(0,0,0,.4))}
+.shot.on{opacity:1}
+.turn{display:none;gap:10px;margin-top:4px}
+.turn .rb{height:50px;padding:0 20px}
+body.still .carBox,body.still .lamp,body.still .clock i{animation:none}
+.name{font-size:19px;color:var(--mut);letter-spacing:1px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.st{min-width:176px;padding:16px 26px;border-radius:26px;background:var(--card);border:1px solid var(--ln);text-align:center}
+.st span{display:block;font-size:17px;color:var(--mut)}
+.st b{display:block;font-size:38px;font-weight:500;margin-top:2px;direction:ltr}
+.st b small{font-size:15px;color:var(--mut);font-weight:400;margin-left:4px}
+.st.low b{color:#f08a8a}
+.note{font-size:15px;color:var(--ac);margin-top:8px;min-height:20px;text-align:center}
+
+.dock{display:flex;align-items:center;gap:14px}
+.dock form{flex:1;display:flex}
+.dock input{flex:1;min-width:0;height:62px;border-radius:31px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:20px;padding:0 28px;outline:none}
+.dock input::placeholder{color:var(--mut)}
+.apps{display:flex;gap:10px}
+.app{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;color:#fff;text-decoration:none;opacity:.92}
+.chipw.pr{cursor:pointer}.chipw.pr b{color:var(--ac);font-weight:500}
+.rb{height:62px;padding:0 24px;border-radius:31px;background:var(--card);border:1px solid var(--ln);color:var(--tx);font-size:18px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.rb.pri{background:var(--ac);color:#111a28;border:0;font-weight:500}
+.rb:active,.app:active,.st:active,.chip:active{opacity:.6}
+.orb{width:18px;height:18px;border-radius:50%;background:#111a28;display:inline-block}
+
+.sheet{position:fixed;inset:0;z-index:5;display:none;background:var(--bg);overflow-y:auto;padding:26px 40px 44px}
+.sheet.on{display:block}
+.sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sh-h h2{font-size:28px;font-weight:500}
+.sec{font-size:15px;color:var(--mut);margin:20px 4px 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.chip{height:54px;padding:0 22px;border-radius:27px;font-size:17px;color:var(--tx);background:var(--card);border:1.5px solid var(--ln);display:flex;align-items:center;gap:8px}
+.chip.sel{border-color:var(--ac);color:var(--ac)}
+.dotc{width:22px;height:22px;border-radius:50%;display:inline-block;border:1px solid var(--ln)}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{padding:20px 22px;border-radius:26px;background:var(--card);border:1px solid var(--ln)}
+.card h3{font-size:16px;color:var(--mut);font-weight:400;margin-bottom:8px}
+.card .v{font-size:42px;font-weight:500;line-height:1.1;direction:ltr;text-align:right}
+.card .v small{font-size:17px;color:var(--mut);font-weight:400;margin-left:6px}
+.track{height:10px;border-radius:5px;background:var(--ln);overflow:hidden;margin-top:12px}
+.track i{display:block;height:100%;width:0;border-radius:5px;background:var(--ac);transition:width 1s ease}
+.track.low i{background:#f08a8a}
+.s{font-size:14px;color:var(--mut);margin-top:8px}
+.st1{color:#6fcf97}.st2{color:#e0b060}.st3{color:#f08a8a}.st0{color:var(--mut)}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 30px}
+.kv div{display:flex;justify-content:space-between;gap:12px;font-size:18px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.kv div span{color:var(--mut)}
+#spdCv{width:100%;height:54vh;display:block}
+#aiLog{height:44vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:26px;background:var(--card);border:1px solid var(--ln)}
+.msg{max-width:78%;padding:12px 18px;border-radius:22px;font-size:19px;line-height:1.7;white-space:pre-wrap}
+.msg.me{align-self:flex-start;background:var(--ac);color:#111a28}
+.msg.bot{align-self:flex-end;background:var(--card);border:1px solid var(--ln)}
+.msg.sys{align-self:center;font-size:15px;color:var(--mut)}
+.aiIn{display:flex;gap:10px;margin-top:12px}
+.aiIn form{flex:1;display:flex;gap:10px}
+.aiIn input{flex:1;min-width:0;height:60px;border-radius:30px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:19px;padding:0 24px;outline:none}
+.aiSt{font-size:16px;color:var(--ac);min-height:24px;margin-bottom:8px}
+@media (max-width:1100px) and (orientation:landscape){.dock form{display:none}.app{width:56px;height:56px;font-size:22px}.apps{gap:8px}.wrap{padding:20px 28px 18px}}
+@media (max-width:900px) and (orientation:portrait){.wrap{padding:18px}.clock{font-size:52px}.carBox{width:92vw}.dock{flex-wrap:wrap;justify-content:center}
+  .dock form{flex:1 1 100%}.big{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.hi b{font-size:19px}.st{min-width:42%}}
+
+/* ===== زجاج: الأزرار الملوّنة تصير قطرات زجاج ===== */
+.app{background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.06) 52%,rgba(255,255,255,.14))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -6px 14px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.28),0 10px 22px rgba(0,0,0,.32);opacity:1}
+.rb,.chipw,.card{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 55%,rgba(255,255,255,.07)),var(--card);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.22)}
+
+</style>
+</head>
+<body>
+<div class="bg"><div class="photo" id="photo"></div></div>
+
+<div class="wrap">
+  <div class="top">
+    <div><div class="clock" id="clock"></div><div class="date" id="d1"></div><div class="chipw pr" id="pPr"></div></div>
+    <div class="hi"><b id="greet"></b><div class="chipw" id="pWx">🌤 --</div></div>
+  </div>
+
+  <div class="mid">
+    <div class="carBox" id="car"></div>
+    <div class="name" id="carName"></div>
+    <div class="turn" id="turn"><div class="rb" id="tR">▶</div><div class="rb" id="tL">◀</div></div>
+    <div class="stats" id="cStats"></div>
+    <div class="stats" style="display:none">
+      <div class="st" id="stFuel"><span>⛽ الوقود</span><b id="fuelV">--</b></div>
+      <div class="st" id="stBat"><span>🔋 البطارية</span><b id="batV">--</b></div>
+      <div class="st" id="stRange"><span>المدى</span><b id="rangeV">--</b></div>
+      <div class="st" id="stSpd"><span>السرعة</span><b id="spdV">--</b></div>
+    </div>
+    <div class="note" id="note"></div>
+  </div>
+
+  <div class="dock">
+    <div class="rb pri" id="openAi"><i class="orb"></i>المساعد</div>
+    <form id="f"><input id="q" type="search" placeholder="ابحث أو اكتب رابط…" autocomplete="off"></form>
+    <div class="apps">
+      <a class="app" style="background:#5b8def" href="https://www.google.com">G</a>
+      <a class="app" style="background:#e36a6a" href="https://m.youtube.com/">▶</a>
+      <a class="app" id="navBtn" style="background:#57b894" href="https://www.google.com/maps">📍</a>
+      <a class="app" id="radBtn" style="background:#3f9e8a" href="#"></a>
+      <a class="app" id="prayBtn" style="background:#c29a52" href="#"></a>
+      <a class="app" id="athBtn" style="background:#7a6bb0" href="#"></a>
+      <a class="app" id="roadBtn" style="background:#3f8f7a" href="#"></a>
+      <a class="app" id="mirBtn" style="background:#6b7a99" href="#"></a>
+    </div>
+    <div class="rb" id="openSet">🎨</div>
+    <div class="rb" id="openGen">⚙</div>
+  </div>
+</div>
+
+<!-- العدادات -->
+<div class="sheet" id="gSheet">
+  <div class="sh-h"><h2>الـعـدادات</h2><div class="rb" id="closeG">✕ إغلاق</div></div>
+  <canvas id="spdCv"></canvas>
+</div>
+
+<!-- المساعد -->
+<div class="sheet" id="aiSheet">
+  <div class="sh-h"><h2>الـمـسـاعـد</h2><div class="rb" id="closeAi">✕ إغلاق</div></div>
+  <div class="aiSt" id="aiState"></div>
+  <div id="aiLog"></div>
+  <div class="row" style="margin-top:10px" id="aiSug"></div>
+  <div class="aiIn"><form id="aiForm"><input id="aiq" type="search" placeholder="اكتب أو اضغط «تكلم»" autocomplete="off"><button class="rb pri" type="submit">إرسال</button></form>
+    <div class="rb pri" id="aiMic">🎙 تكلم</div><div class="rb" id="aiStop">⏹</div></div>
+</div>
+
+<!-- المظهر -->
+<div class="sheet" id="setSheet">
+  <div class="sh-h"><h2>الـمـظـهـر</h2><div class="rb" id="closeSet">✕ إغلاق</div></div>
+  <div class="sec">الواجهة والأسماء والصلاة</div><div class="row"><div class="chip sel" id="openGen2">⚙ الإعدادات العامة (الأسماء، تغيير الواجهة، الموقع)</div></div>
+  <div class="sec">الألوان</div><div class="row" id="oTh"></div>
+  <div class="sec">شكل السيارة</div><div class="row" id="oBody"></div>
+  <div class="sec">لون السيارة</div><div class="row" id="oCol"></div>
+  <div class="sec">الوقت</div><div class="row" id="oT"></div><div class="row" id="oS" style="margin-top:10px"></div>
+  <div class="sec">التاريخ</div><div class="row" id="oD"></div><div class="row" id="oDs" style="margin-top:10px"></div>
+  <div class="sec">الأرقام</div><div class="row" id="oN"></div>
+  <div class="sec">مدينة الطقس</div><div class="row" id="oCity"></div>
+  <div class="sec">الحركة</div><div class="row" id="oM"></div>
+  <div class="sec">الخلفية</div><div class="row" id="oWp"></div>
+  <div class="sec">لإضافة صورة من جوالك كخلفية: افتح تطبيق سند على الجوال ← «اختيار خلفية».</div>
+</div>
+
+<!-- تفاصيل السيارة -->
+<div class="sheet" id="carSheet">
+  <div class="sh-h"><h2 id="carTitle">بـيـانـات الـسـيـارة</h2><div class="rb" id="closeCar">✕ إغلاق</div></div>
+  <div class="row" id="permRow" style="display:none;margin-bottom:14px"><div class="chip sel" id="askPerm">السماح بقراءة بيانات السيارة</div></div>
+  <div class="big">
+    <div class="card"><h3>⛽ الوقود</h3><div class="v" id="dFuel">--</div><div class="track" id="bFuel"><i></i></div><div class="s" id="sFuel"></div></div>
+    <div class="card"><h3>🔋 البطارية</h3><div class="v" id="dBat">--</div><div class="track" id="bBat"><i></i></div><div class="s" id="sBat"></div></div>
+    <div class="card"><h3>المدى المتبقي</h3><div class="v" id="dRange">--</div><div class="s" id="sRange"></div><div class="s" id="sLow"></div></div>
+    <div class="card"><h3>السرعة</h3><div class="v" id="dSpeed">--</div><div class="s" id="sSpeed"></div></div>
+    <div class="card"><h3>عداد المسافة</h3><div class="v" id="dOdo">--</div><div class="s" id="sOdo"></div></div>
+    <div class="card"><h3>آخر تحديث</h3><div class="v" id="dTs" style="font-size:32px">--</div><div class="s" id="sConn"></div></div>
+  </div>
+  <div class="sec">السيارة</div>
+  <div class="card kv">
+    <div><span>الشركة</span><b id="kMake">--</b></div><div><span>الموديل</span><b id="kModel">--</b></div>
+    <div><span>سنة الصنع</span><b id="kYear">--</b></div><div><span>نوع الوقود</span><b id="kFuelT">--</b></div>
+    <div><span>منافذ الشحن</span><b id="kConn">--</b></div><div><span>تنبيه انخفاض الطاقة</span><b id="kLow">--</b></div>
+  </div>
+  <div class="sec">Android Auto يوفّر فقط البيانات اللي ترسلها سيارتك. تنبيهات مثل ضغط الإطارات أو لمبة المحرك غير متاحة للتطبيقات.</div>
+</div>
+
+<script>window.CM_T='x';</script>
+<script src="th/core.js"></script>
+<script>
+(function(){
+var T='x';
+var N=(window.CarApp&&T.indexOf('__')!==0)?window.CarApp:null;
+function E(id){return document.getElementById(id);}
+function pref(k,d){try{var v=N?N.pref(T,k):localStorage.getItem('cm_'+k);return v?v:d;}catch(e){return d;}}
+function setPref(k,v){try{if(N)N.setPref(T,k,v);else localStorage.setItem('cm_'+k,v);}catch(e){}}
+function two(n){return (n<10?'0':'')+n;}
+function css(v){return getComputedStyle(document.body).getPropertyValue(v).trim();}
+function on(id,fn){E(id).addEventListener('click',fn);}
+function show(id,o){E(id).className='sheet'+(o?' on':'');}
+function nums(s){if(pref('nums','latn')!=='arab')return s;return String(s).replace(/[0-9]/g,function(d){return String.fromCharCode(0x0660+ +d);});}
+
+/* ---------- الوقت والتاريخ ---------- */
+var tickTimer=null;
+function tick(){
+  var d=new Date(),h=d.getHours(),h12=pref('tfmt','12')==='12',secs=pref('secs','0')==='1',nu=pref('nums','latn');
+  var hh=h12?(h%12===0?12:h%12):h;
+  E('clock').innerHTML='<span>'+nums(two(hh))+'</span><i>:</i><span>'+nums(two(d.getMinutes()))+'</span>'+
+    (secs?'<i>:</i><span>'+nums(two(d.getSeconds()))+'</span>':'')+(h12?'<small>'+(h<12?'ص':'م')+'</small>':'');
+  E('greet').textContent=CM.greet();
+  var df=pref('dfmt','both'),lg=pref('dstyle','long')==='long',parts=[];
+  var o=lg?{weekday:'long',day:'numeric',month:'long'}:{day:'2-digit',month:'2-digit',year:'numeric'};
+  try{if(df!=='hijri')parts.push(d.toLocaleDateString('ar-SA-u-ca-gregory-nu-'+nu,o));}catch(e){}
+  try{if(df!=='greg')parts.push(d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-'+nu,lg?{day:'numeric',month:'long'}:o));}catch(e){}
+  E('d1').textContent=parts.join('  ·  ');
+}
+function startClock(){if(tickTimer)clearInterval(tickTimer);tick();tickTimer=setInterval(tick,pref('secs','0')==='1'?1000:5000);}
+
+/* ---------- السيارة (رسم ناعم بحواف انسيابية) ---------- */
+var CARS={
+ tito:{b:'M38 140 Q38 116 60 112 L104 108 Q112 66 140 60 L300 60 Q326 60 328 84 L330 150 Q330 160 320 160 L48 160 Q38 160 38 150 Z',
+  w:['M124 104 Q128 76 146 72 L196 72 L196 104 Z','M206 72 L296 72 Q312 72 314 86 L316 104 L206 104 Z'],x:[108,284],r:27,tail:316,spare:1,rail:[150,292,54]},
+ suv:{b:'M36 140 Q36 114 60 110 L98 106 Q116 62 152 58 L286 58 Q318 58 326 84 L334 108 Q364 112 364 138 L364 150 Q364 160 354 160 L46 160 Q36 160 36 150 Z',
+  w:['M120 102 Q130 72 154 70 L200 70 L200 102 Z','M210 70 L280 70 Q304 70 310 88 L314 102 L210 102 Z'],x:[108,296],r:26,tail:350},
+ sedan:{b:'M30 138 Q30 118 56 114 L110 108 Q138 74 176 72 L244 72 Q278 74 300 106 L346 112 Q370 116 370 138 L370 148 Q370 158 360 158 L40 158 Q30 158 30 148 Z',
+  w:['M128 106 Q148 82 178 82 L204 82 L204 106 Z','M214 82 L242 82 Q266 84 284 106 L214 106 Z'],x:[104,300],r:24,tail:356},
+ pickup:{b:'M30 140 Q30 116 54 112 L96 108 Q112 66 146 62 L206 62 Q226 62 228 84 L230 108 L356 108 Q372 108 372 124 L372 150 Q372 160 362 160 L40 160 Q30 160 30 150 Z',
+  w:['M118 104 Q128 76 150 74 L174 74 L174 104 Z','M184 74 L204 74 Q216 74 217 86 L218 104 L184 104 Z'],x:[104,310],r:26,tail:358},
+ hatch:{b:'M40 140 Q40 118 64 114 L112 108 Q136 70 172 68 L262 68 Q300 70 318 104 L330 112 Q346 116 346 138 L346 150 Q346 158 336 158 L50 158 Q40 158 40 150 Z',
+  w:['M132 104 Q150 80 174 78 L206 78 L206 104 Z','M216 78 L260 78 Q286 80 300 104 L216 104 Z'],x:[110,290],r:24,tail:332}
+};
+var BN={tito:'تيتو',suv:'SUV',sedan:'سيدان',pickup:'بيك أب',hatch:'هاتشباك'};
+var COLS=[['#c9d1da','فضي'],['#f4f1ea','لؤلؤي'],['#8fb6e8','سماوي'],['#9cc9a9','ميرمي'],['#e3c79c','رملي'],['#e7a9b4','وردي'],['#3a4350','فحمي']];
+function shade(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;
+  function c(v){return Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f)));}
+  return'rgb('+c(r)+','+c(g)+','+c(b)+')';}
+function bodyType(){
+  var b=pref('body','auto');if(b!=='auto')return b;
+  var n=((val('make')||'')+' '+(val('modelName')||'')).toLowerCase();
+  if(/jetour|t2|traveller|traveler/.test(n))return'tito';
+  if(/hilux|f-150|f150|silverado|ranger|navara|l200|pickup|tundra|sierra|d-max/.test(n))return'pickup';
+  if(/suv|land|patrol|tahoe|rav|cx-|sportage|tucson|haval|prado|tiggo|explorer|pajero|fortuner|yukon|jeep|range|cruiser|santa|sorento|creta|seltos|tank/.test(n))return'suv';
+  if(/yaris|golf|polo|swift|picanto|i10|i20|hatch|mini/.test(n))return'hatch';
+  return'sedan';
+}
+function wheel(x,y,r){var s='<g class="wh"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#2a3038"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.6)+'" fill="#dfe5ec"/>';
+  for(var i=0;i<5;i++){var a=i*1.2566;s+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+Math.cos(a)*r*.56).toFixed(1)+'" y2="'+(y+Math.sin(a)*r*.56).toFixed(1)+'" stroke="#9aa5b2" stroke-width="3.2" stroke-linecap="round"/>';}
+  return s+'<circle cx="'+x+'" cy="'+y+'" r="'+(r*.17)+'" fill="#6c7785"/></g>';}
+var FR=['00','02','09','16','18','22','27','33'],fi=5,carKind='',autoTurn=true;
+FR.forEach(function(k){var im=new Image();im.src='car/t'+k+'.webp';});
+function setShot(i){fi=((i%8)+8)%8;var a=E('s1'),b=E('s2');if(!a||!b)return;var top=a.className.indexOf('on')>=0?a:b,nx=top===a?b:a;
+  nx.src='car/t'+FR[fi]+'.webp';nx.className='shot on';top.className='shot';}
+setInterval(function(){if(!still&&autoTurn&&carKind==='tito'&&!document.querySelector('.sheet.on'))setShot(fi+1);},3400);
+function drawCar(){
+  var t0=bodyType();E('turn').style.display=t0==='tito'?'flex':'none';
+  if(t0==='tito'){if(carKind!=='tito'){carKind='tito';
+    E('car').innerHTML='<div class="shots"><img class="shot on" id="s1" src="car/t'+FR[fi]+'.webp" alt=""><img class="shot" id="s2" alt=""></div>';}return;}
+  carKind=t0;
+  var t=t0,c=CARS[t]||CARS.sedan,col=pref('ccol','#c9d1da'),low=val('low')===true,wy=160-2;
+  var s='<svg viewBox="0 0 400 200"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+shade(col,.28)+'"/><stop offset=".55" stop-color="'+col+'"/><stop offset="1" stop-color="'+shade(col,-.22)+'"/></linearGradient>'+
+   '<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6ff"/><stop offset="1" stop-color="#7f9fc4"/></linearGradient></defs>'+
+   '<ellipse cx="200" cy="186" rx="150" ry="9" fill="#000" opacity=".18"/>'+
+   '<line class="road" x1="10" y1="192" x2="390" y2="192" stroke="'+(css('--mut')||'#93a1b8')+'" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>';
+  if(c.rail)s+='<path d="M'+c.rail[0]+' '+c.rail[2]+' L'+c.rail[1]+' '+c.rail[2]+'" stroke="'+shade(col,-.3)+'" stroke-width="5" stroke-linecap="round"/>';
+  if(c.spare)s+='<rect x="326" y="82" width="34" height="60" rx="15" fill="'+shade(col,-.12)+'"/><rect x="336" y="96" width="14" height="32" rx="7" fill="'+shade(col,-.4)+'"/>';
+  s+='<path d="'+c.b+'" fill="url(#gb)"/>';
+  s+='<path d="'+c.w[0]+'" fill="url(#gg)" opacity=".92"/><path d="'+c.w[1]+'" fill="url(#gg)" opacity=".92"/>';
+  s+='<path d="M60 126 L'+(c.tail-10)+' 126" stroke="'+shade(col,-.2)+'" stroke-width="2" stroke-linecap="round" opacity=".5"/>';
+  s+='<rect x="158" y="114" width="20" height="5" rx="2.5" fill="'+shade(col,-.3)+'"/><rect x="240" y="114" width="20" height="5" rx="2.5" fill="'+shade(col,-.3)+'"/>';
+  s+='<rect class="lamp" x="'+(c===CARS.sedan||c===CARS.pickup?34:42)+'" y="118" width="16" height="10" rx="5" fill="#ffe9a8"/>';
+  s+='<rect x="'+c.tail+'" y="118" width="10" height="12" rx="5" fill="'+(low?'#ff6b6b':'#f08a8a')+'"/>';
+  s+=wheel(c.x[0],wy,c.r)+wheel(c.x[1],wy,c.r)+'</svg>';
+  E('car').innerHTML=s;setRun();
+}
+function setRun(){var sp=val('speed'),sv=E('car').querySelector('svg');if(sv)sv.setAttribute('class',(sp!==null&&sp>0.5&&!still)?'run':'');}
+
+/* ---------- الإعدادات ---------- */
+var CITIES=[['الرياض',24.71,46.68],['جدة',21.49,39.19],['مكة',21.39,39.86],['المدينة',24.47,39.61],['الدمام',26.43,50.10],
+ ['الطائف',21.27,40.42],['أبها',18.22,42.51],['تبوك',28.38,36.57],['بريدة',26.33,43.97],['حائل',27.52,41.69],['جازان',16.89,42.57],['نجران',17.49,44.13]];
+var hasPhoto=false;try{hasPhoto=N?N.hasWallpaper(T):false;}catch(e){}
+var still=false;
+function chips(boxId,list,key,def,after){
+  var box=E(boxId),cur=pref(key,def);box.innerHTML='';
+  list.forEach(function(it){var id=String(it[0]),el=document.createElement('div');el.className='chip'+(cur===id?' sel':'');
+    if(it[2]==='c'){el.innerHTML='<i class="dotc" style="background:'+it[0]+'"></i>';el.appendChild(document.createTextNode(it[1]));}
+    else el.textContent=(typeof it[1]==='number')?it[0]:it[1];
+    el.addEventListener('click',function(){setPref(key,id);applyLook();if(after)after();});box.appendChild(el);});
+}
+function applyLook(){
+  var th=pref('th','calm');if(th==='calm')document.body.removeAttribute('data-th');else document.body.setAttribute('data-th',th);
+  still=pref('still','1')==='1';var wp=hasPhoto&&pref('wpon','0')==='1';
+  document.body.className=(still?'still ':'')+(wp?'wp':'');
+  if(wp)E('photo').style.backgroundImage='url(wallpaper.img?v='+pref('wpv','0')+')';
+  chips('oTh',[['calm','ليل هادئ'],['forest','غابة'],['sand','رمل دافئ'],['lilac','بنفسجي ناعم'],['day','نهاري فاتح']],'th','calm');
+  chips('oBody',[['auto','تلقائي'],['tito','تيتو'],['suv','SUV'],['sedan','سيدان'],['pickup','بيك أب'],['hatch','هاتشباك']],'body','auto');
+  chips('oCol',COLS.map(function(c){return[c[0],c[1],'c'];}),'ccol','#c9d1da');
+  chips('oT',[['24','24 ساعة'],['12','12 ساعة']],'tfmt','12');
+  chips('oS',[['0','بدون ثواني'],['1','مع الثواني']],'secs','0');
+  chips('oD',[['both','ميلادي + هجري'],['greg','ميلادي'],['hijri','هجري']],'dfmt','both');
+  chips('oDs',[['long','مكتوب'],['short','أرقام']],'dstyle','long');
+  chips('oN',[['latn','123'],['arab','١٢٣']],'nums','latn');
+  chips('oCity',CITIES,'city','الرياض',function(){setPref('wxAt','0');loadWx();});
+  chips('oM',[['0','حركة هادئة'],['1','بدون حركة (أسرع)']],'still','1');
+  chips('oWp',hasPhoto?[['0','بدون صورة'],['1','صورتي']]:[['0','بدون صورة']],'wpon','0');
+  startClock();render();
+}
+on('openSet',function(){show('setSheet',true);});on('closeSet',function(){show('setSheet',false);});
+on('car',function(){show('carSheet',true);});on('stFuel',function(){show('carSheet',true);});on('stBat',function(){show('carSheet',true);});
+on('stRange',function(){show('carSheet',true);});on('closeCar',function(){show('carSheet',false);});
+on('stSpd',function(){show('gSheet',true);drawSpd();});on('closeG',function(){show('gSheet',false);});
+on('openAi',function(){if(N){try{N.aiOpen(T);}catch(e){}return;}show('aiSheet',true);});
+E('navBtn').addEventListener('click',function(e){e.preventDefault();CM.map('');});on('closeAi',function(){show('aiSheet',false);});
+on('tL',function(e){e.stopPropagation();autoTurn=false;setShot(fi-1);});on('tR',function(e){e.stopPropagation();autoTurn=false;setShot(fi+1);});
+on('askPerm',function(){try{if(N)N.requestCarPermissions(T);}catch(e){}});
+E('f').addEventListener('submit',function(e){
+  e.preventDefault();var q=E('q').value.trim();if(!q)return;var u;
+  if(q.indexOf('http://')===0||q.indexOf('https://')===0)u=q;
+  else if(q.indexOf(' ')<0&&q.indexOf('.')>0)u='https://'+q;
+  else u='https://www.google.com/search?q='+encodeURIComponent(q);
+  location.href=u;
+});
+
+/* ---------- الطقس ---------- */
+function wxIcon(c){if(c===0)return'☀️';if(c<=2)return'⛅';if(c===3)return'☁️';if(c===45||c===48)return'🌫';if(c>=51&&c<=67)return'🌧';if(c>=71&&c<=77)return'❄️';if(c>=80&&c<=82)return'🌦';if(c>=95)return'⛈';return'🌤';}
+function showWx(w,city){if(!w||!w.current)return;E('pWx').textContent=wxIcon(w.current.weather_code)+' '+nums(Math.round(w.current.temperature_2m))+'°  '+city;}
+function loadWx(){
+  var name=pref('city','الرياض'),c=CITIES[0];CITIES.forEach(function(x){if(x[0]===name)c=x;});
+  var at=parseInt(pref('wxAt','0'),10)||0;
+  if(Date.now()-at<30*60000){try{showWx(JSON.parse(pref('wxData','')),c[0]);return;}catch(e){}}
+  E('pWx').textContent='🌤 '+c[0];
+  var u='https://api.open-meteo.com/v1/forecast?latitude='+c[1]+'&longitude='+c[2]+'&current=temperature_2m,weather_code&timezone=auto';
+  try{fetch(u).then(function(r){return r.json();}).then(function(w){showWx(w,c[0]);setPref('wxData',JSON.stringify(w));setPref('wxAt',String(Date.now()));}).catch(function(){});}catch(e){}
+}
+setInterval(loadWx,10*60000);
+
+/* ---------- عداد السرعة ---------- */
+var spdTarget=0,spdCur=0,spdKnown=false,lastDraw=0;
+function drawSpd(){
+  var c=E('spdCv'),r=c.getBoundingClientRect();if(r.width<10||r.height<10)return;
+  var dpr=Math.min(window.devicePixelRatio||1,2),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
+  if(c.width!==W||c.height!==H){c.width=W;c.height=H;}
+  var x=c.getContext('2d'),R=Math.min(W/2.2,H/1.9),cx=W/2,cy=R*1.08,a0=Math.PI*5/6,a1=Math.PI*13/6,ac=css('--ac')||'#9dc0ff',tx=css('--tx')||'#fff',mu=css('--mut')||'#93a1b8';
+  var f=Math.max(0,Math.min(1,spdCur/240)),av=a0+(a1-a0)*f;
+  x.clearRect(0,0,W,H);x.lineCap='round';
+  x.beginPath();x.arc(cx,cy,R,a0,a1);x.lineWidth=R*.07;x.strokeStyle=css('--ln')||'rgba(255,255,255,.1)';x.stroke();
+  x.beginPath();x.arc(cx,cy,R,a0,Math.max(av,a0+.002));x.lineWidth=R*.07;x.strokeStyle=ac;x.stroke();
+  x.fillStyle=mu;x.font='400 '+Math.round(R*.085)+'px Plex,sans-serif';x.textAlign='center';x.textBaseline='middle';
+  for(var i=0;i<=6;i++){var a=a0+(a1-a0)*i/6;x.fillText(String(i*40),cx+Math.cos(a)*R*.78,cy+Math.sin(a)*R*.78);}
+  x.beginPath();x.arc(cx+Math.cos(av)*R,cy+Math.sin(av)*R,R*.06,0,6.2832);x.fillStyle=tx;x.fill();
+  x.fillStyle=tx;x.font='400 '+Math.round(R*.5)+'px Plex,sans-serif';x.fillText(spdKnown?String(Math.round(spdCur)):'--',cx,cy+R*.05);
+  x.fillStyle=mu;x.font='400 '+Math.round(R*.11)+'px Plex,sans-serif';x.fillText('كم/س',cx,cy+R*.42);
+}
+function loop(ts){
+  if(ts-lastDraw>40){lastDraw=ts;var p=spdCur;spdCur+=(spdTarget-spdCur)*.14;
+    if(E('gSheet').className.indexOf('on')>=0&&Math.abs(spdCur-p)>.03)drawSpd();}
+  requestAnimationFrame(loop);
+}
+
+/* ---------- المساعد ---------- */
+function aiAdd(cls,text){var b=document.createElement('div');b.className='msg '+cls;b.textContent=text;var l=E('aiLog');l.appendChild(b);l.scrollTop=l.scrollHeight;}
+function aiState(t){E('aiState').textContent=t;}
+function aiSend(text){text=(text||'').trim();if(!text)return;aiAdd('me',text);E('aiq').value='';
+  if(!N){aiAdd('sys','المساعد يشتغل داخل السيارة بعد إضافة المفتاح من تطبيق الجوال.');return;}
+  aiState('يفكر…');try{N.aiAsk(T,text);}catch(e){aiState('');}}
+window.onAi=function(type,text){
+  if(type==='partial'){E('aiq').value=text;aiState('أسمعك…');}
+  else if(type==='heard'){aiAdd('me',text);E('aiq').value='';aiState('يفكر…');}
+  else if(type==='reply'){aiAdd('bot',text);aiState('');}
+  else if(type==='error'){aiAdd('sys',text);aiState('');}
+  else if(type==='state'){aiState(text==='listening'?'أسمعك… تكلم':text==='thinking'?'يفكر…':'');}
+};
+E('aiForm').addEventListener('submit',function(e){e.preventDefault();aiSend(E('aiq').value);});
+on('aiMic',function(){if(!N){aiAdd('sys','المايكروفون يشتغل داخل السيارة.');return;}try{N.aiListen(T);}catch(e){}});
+on('aiStop',function(){try{if(N)N.aiStop(T);}catch(e){}aiState('');});
+['كم باقي على الوقود؟','لخّص لي حالة السيارة','عطني معلومة حلوة'].forEach(function(q){var c=document.createElement('div');c.className='chip';c.textContent=q;
+  c.addEventListener('click',function(){aiSend(q);});E('aiSug').appendChild(c);});
+
+/* ---------- بيانات السيارة ---------- */
+var D={};
+var FT={1:'بنزين',2:'بنزين (رصاص)',3:'ديزل',4:'ديزل',5:'ديزل حيوي',6:'E85',7:'غاز LPG',8:'غاز CNG',9:'غاز LNG',10:'كهرباء',11:'هيدروجين',12:'أخرى'};
+var CT={1:'J1772',2:'Type 2',3:'CHAdeMO',4:'CCS1',5:'CCS2',6:'Tesla',7:'Tesla HPWC',8:'Tesla SC',9:'GB/T',10:'GB/T DC',11:'SCAME',101:'أخرى'};
+function val(k){var o=D[k];return(o&&o.st===1&&o.v!==null&&o.v!==undefined)?o.v:null;}
+function stText(k,perm){
+  if(D.supported===false)return['غير مدعوم في هذه السيارة',2];
+  if(perm===false)return['يحتاج إذن',3];
+  var o=D[k];if(!o)return['بانتظار البيانات',0];
+  if(o.st===1)return['متاح',1];if(o.st===2)return['السيارة ما ترسل هذه القراءة',2];
+  if(o.st===3)return['غير متاح حالياً',3];return['غير معروف',0];
+}
+function setS(id,k,perm){var s=stText(k,perm),el=E(id);el.textContent=s[0];el.className='s st'+s[1];}
+function names(k,map){var a=val(k);if(!a||!a.length)return'--';return a.map(function(x){return map[x]||String(x);}).join('، ');}
+function bar(id,v){E(id).querySelector('i').style.width=(v===null?0:Math.max(0,Math.min(100,v)))+'%';E(id).className='track'+((v!==null&&v<15)?' low':'');}
+function num(v,u){return v===null?'--':nums(v)+'<small>'+u+'</small>';}
+function render(){
+  var fuel=val('fuel'),bat=val('battery'),range=val('range'),low=val('low'),speed=val('speed'),odo=val('odo'),lowOn=low===true;
+  var kmh=speed===null?null:Math.round(speed*3.6),okm=odo===null?null:Math.round(odo>2000000?odo/1000:odo);
+  var fr=fuel===null?null:Math.round(fuel),br=bat===null?null:Math.round(bat),rk=range===null?null:Math.round(range/1000);
+  E('fuelV').innerHTML=num(fr,'%');E('batV').innerHTML=num(br,'%');E('rangeV').innerHTML=num(rk,'كم');E('spdV').innerHTML=num(kmh,'كم/س');
+  E('stFuel').className='st'+((fr!==null&&fr<15)?' low':'');E('stBat').className='st'+((br!==null&&br<15)?' low':'');
+  spdTarget=kmh===null?0:kmh;spdKnown=kmh!==null;
+  var name=[val('make'),val('modelName')].filter(function(x){return x;}).join(' ');
+  E('carName').textContent=CM.carName();E('carTitle').textContent=name?name:'بـيـانـات الـسـيـارة';
+  var note='';
+  if(lowOn)note='⚠️ الطاقة منخفضة — عبّي أو اشحن قريباً';
+  else if(D.supported===false)note='السيارة ما ترسل بياناتها عبر Android Auto';
+  else if(D.permFuel===false)note='اضغط على السيارة للسماح بقراءة بياناتها';
+  E('note').textContent=note;
+  E('permRow').style.display=(D.supported!==false&&(D.permFuel===false||D.permSpeed===false||D.permMileage===false))?'flex':'none';
+  E('dFuel').innerHTML=num(fr,'%');bar('bFuel',fuel);E('dBat').innerHTML=num(br,'%');bar('bBat',bat);
+  E('dRange').innerHTML=num(rk,'كم');E('dSpeed').innerHTML=num(kmh,'كم/س');E('dOdo').innerHTML=okm===null?'--':nums(okm.toLocaleString('en-US'))+'<small>كم</small>';
+  setS('sFuel','fuel',D.permFuel);setS('sBat','battery',D.permFuel);setS('sRange','range',D.permFuel);
+  setS('sSpeed','speed',D.permSpeed);setS('sOdo','odo',D.permMileage);
+  E('sLow').textContent=low===null?'':(lowOn?'⚠️ الطاقة منخفضة':'✅ مستوى الطاقة جيد');
+  E('kMake').textContent=val('make')||'--';E('kModel').textContent=val('modelName')||'--';
+  var y=val('year');E('kYear').textContent=y?String(y):'--';
+  E('kFuelT').textContent=names('fuelTypes',FT);E('kConn').textContent=names('evConn',CT);
+  E('kLow').textContent=low===null?'--':(lowOn?'منخفضة ⚠️':'لا يوجد');
+  if(D.ts){var t=new Date(D.ts);E('dTs').textContent=two(t.getHours())+':'+two(t.getMinutes())+':'+two(t.getSeconds());}
+  E('sConn').textContent=D.supported===false?'قراءة بيانات السيارة غير مدعومة':(D.demo?'بيانات تجريبية للعرض':'متصل بالسيارة');
+  drawCar();
+}
+window.onCarData=function(d){
+  var k=bodyType()+pref('ccol','')+(val('low')===true);D=d||{};
+  if(carKind!=='tito'&&E('car').firstChild&&k===bodyType()+pref('ccol','')+(val('low')===true)){var keep=E('car').innerHTML;render();E('car').innerHTML=keep;setRun();}else render();
+};
+if(N){try{D=JSON.parse(N.carData(T)||'{}');}catch(e){D={};}}
+else{D={demo:true,supported:true,permFuel:true,permSpeed:true,permMileage:true,ts:Date.now(),
+  fuel:{v:62,st:1},battery:{v:78,st:1},range:{v:540000,st:1},low:{v:false,st:1},speed:{v:17,st:1},odo:{v:18450,st:1},
+  make:{v:'',st:1},modelName:{v:'',st:1},year:{v:2026,st:1},fuelTypes:{v:[1,10],st:1},evConn:{v:[5],st:1}};}
+function cStats(){var b=E('cStats');if(!b)return;b.innerHTML=CM.statList().map(function(x){return '<div class="st'+(x.low?' low':'')+'"><span>'+x.label+'</span><b>'+(x.v===null?'--':CM.n(x.v)+'<small> '+x.unit+'</small>')+'</b></div>';}).join('');}
+CM.on('car',cStats);CM.on('prefs',cStats);
+var calmCar=window.onCarData;window.onCarData=function(d){calmCar(d);CM.D=d||{};CM.emit('car',CM.car());};
+E('radBtn').innerHTML=CM.ic('quran',28);E('prayBtn').innerHTML=CM.ic('mosque',28);
+E('radBtn').addEventListener('click',function(e){e.preventDefault();CM.open('radio');});
+E('prayBtn').addEventListener('click',function(e){e.preventDefault();CM.open('prayer');});
+E('roadBtn').innerHTML=CM.ic('road',28);E('roadBtn').addEventListener('click',function(e){e.preventDefault();CM.open('road');});E('athBtn').innerHTML=CM.ic('hands',28);E('athBtn').addEventListener('click',function(e){e.preventDefault();CM.open('athkar');});
+E('mirBtn').innerHTML=CM.ic('phone',28);E('mirBtn').addEventListener('click',function(e){e.preventDefault();CM.mirror();});
+on('openGen',function(){CM.open('settings');});on('openGen2',function(){show('setSheet',false);CM.open('settings');});
+on('pPr',function(){CM.open('prayer');});
+function calmPr(){var nx=CM.next(),cur=CM.current();E('pPr').innerHTML=CM.ic('mosque',20)+(cur?'حان وقت <b>'+cur.n+'</b>':nx?'<b>'+nx.n+'</b> '+CM.hm(nx.t)+' · '+CM.inText(nx.min):'');}
+CM.on('minute',calmPr);CM.on('prayers',calmPr);CM.on('names',function(){tick();render();});
+CM.on('radio',function(){E('radBtn').style.boxShadow=CM.radio.st.playing?'0 0 0 3px var(--ac)':'none';});
+applyLook();loadWx();requestAnimationFrame(loop);CM.start();
+})();
+
+/* يناسب أي شاشة سيارة: لو المحتوى أكبر من الشاشة نصغّره بالتناسب بدل ما ينقص أو يتداخل */
+(function(){var w=document.querySelector('.wrap');if(!w)return;var t=0;
+function fit(){var H=innerHeight,s=1;w.style.zoom='';w.style.height=H+'px';
+  for(var k=0;k<8;k++){var m=w.querySelector('.mid');if(w.scrollHeight<=w.clientHeight+2&&w.scrollWidth<=w.clientWidth+2&&(!m||m.scrollHeight<=m.clientHeight+2))break;s=Math.round((s-0.06)*100)/100;w.style.zoom=s;w.style.height=(H/s)+'px';}}
+fit();setTimeout(fit,400);setTimeout(fit,1500);addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,150);});})();
+</script>
+</body>
+</html>
