@@ -1,7 +1,7 @@
 {
-  "version": "5.6",
-  "code": 56,
-  "notes": "جديد: «عن سند» وزر التحديث من داخل التطبيق، والخلفية من معرض صورك.",
-  "pub": {"url": "https://raw.githubusercontent.com/saadalqaady/sanad-app/main/Sanad.apk", "size": 4861474},
+  "version": "5.7",
+  "code": 57,
+  "notes": "جديد: صفحة بداية للمتصفح فيها البحث والتواصل وأخبار المملكة والطقس.",
+  "pub": {"url": "https://raw.githubusercontent.com/saadalqaady/sanad-app/main/Sanad.apk", "size": 4865818},
   "full": {"url": "", "size": 0}
 }
