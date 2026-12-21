@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>الأفق</title>
+<link rel="stylesheet" href="th/core.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0a1c}
+body{font-family:'Readex Pro',Plex,sans-serif;color:#fff;
+  --cm-bg:rgba(22,14,30,.92);--cm-tx:#fff6ee;--cm-mut:rgba(255,228,210,.62);--cm-ac:#ffd9b6;--cm-act:#2a1520;--cm-card:rgba(255,255,255,.07);--cm-ln:rgba(255,220,200,.14);--cm-font:'Readex Pro';--cm-dw:300}
+/* لوحات السماء حسب وقت اليوم */
+body[data-ph=dusk]{--sky:linear-gradient(180deg,#0a0b22 0%,#1d1a45 30%,#5a2f5e 52%,#c8607a 66%,#f39a72 72%,#f6c08f 76%);--d1a:#7a3e58;--d1b:#3d1f33;--d2a:#3b1d2e;--d2b:#1c0f19;--fl1:#1c111a;--fl2:#070507;--glow:rgba(255,170,120,.20);--ac:#ffd9b6;--carf:brightness(.86) contrast(1.06) sepia(.12);--rim:rgba(255,170,120,.35);--stars:1}
+body[data-ph=dawn]{--sky:linear-gradient(180deg,#141a44 0%,#3a3f78 30%,#8a6c9a 52%,#e7a184 66%,#ffd2a0 74%,#fff0cf 77%);--d1a:#8d6470;--d1b:#4a3346;--d2a:#47303f;--d2b:#21161f;--fl1:#221722;--fl2:#09060a;--glow:rgba(255,200,150,.18);--ac:#ffe2bf;--carf:brightness(.92) contrast(1.04) sepia(.06);--rim:rgba(255,205,160,.35);--stars:.4}
+body[data-ph=day]{--sky:linear-gradient(180deg,#1d5aa8 0%,#3f86cf 34%,#8ec0ea 62%,#d7ecf8 76%);--d1a:#e0b07a;--d1b:#c28c55;--d2a:#c99a63;--d2b:#9a6a3c;--fl1:#5a3e27;--fl2:#1d140c;--glow:rgba(255,240,200,.16);--ac:#fff2d6;--carf:brightness(1) contrast(1.04);--rim:rgba(255,255,255,.25);--stars:0}
+body[data-ph=night]{--sky:linear-gradient(180deg,#03050f 0%,#070b22 34%,#0f1640 60%,#1d2457 74%,#2b2f63 77%);--d1a:#1b2147;--d1b:#0f1430;--d2a:#121733;--d2b:#080b1d;--fl1:#0a0c18;--fl2:#030409;--glow:rgba(150,170,255,.12);--ac:#c9d6ff;--carf:brightness(.72) contrast(1.08) saturate(.8) hue-rotate(-8deg);--rim:rgba(160,180,255,.28);--stars:1}
+#st{font-family:'Readex Pro'}
+.sky{position:absolute;inset:0;background:var(--sky);will-change:transform}
+.stars{position:absolute;left:0;top:0;width:100%;height:60%;opacity:var(--stars)}
+.sun{position:absolute;border-radius:50%}
+.sunGlow{position:absolute;border-radius:50%;pointer-events:none}
+.dunes{position:absolute;left:0;width:100%}
+.floor{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,var(--fl1),var(--fl2))}
+.hline{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,220,190,.35),transparent)}
+.pool{position:absolute;border-radius:50%;background:radial-gradient(ellipse at center,var(--glow),transparent 70%)}
+.car,.refl{position:absolute;pointer-events:none}
+.car{filter:var(--carf) drop-shadow(-10px -4px 22px var(--rim));will-change:transform}
+.refl{transform:scaleY(-1);opacity:.2;filter:blur(1.5px) saturate(.6);-webkit-mask-image:linear-gradient(0deg,#000 0%,transparent 30%)}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.85),transparent 70%)}
+.carHit{position:absolute}
+
+.clock{position:absolute;right:calc(64px + var(--R,0px));top:calc(40px + var(--T,0px));text-align:right;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.clock .t{display:flex;align-items:baseline;gap:14px}
+.clock .hm{font-size:168px;font-weight:200;letter-spacing:-4px;line-height:.9;direction:ltr}
+.clock .ap{font-size:24px;font-weight:300;color:var(--ac);opacity:.85}
+.clock .d1{margin-top:16px;font-size:23px;font-weight:300}
+.clock .d2{margin-top:5px;font-size:17px;font-weight:300;opacity:.62}
+.pray{margin-top:16px;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 20px;border-radius:25px;background:rgba(10,6,20,.28);box-shadow:inset 0 0 0 1px rgba(255,230,210,.16);font-size:18px;font-weight:300;}
+.pray b{font-weight:500;color:var(--ac)}
+
+.wx{position:absolute;left:calc(64px + var(--L,0px));top:calc(52px + var(--T,0px));display:none;align-items:center;gap:16px;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.wx .tmp{font-size:56px;font-weight:200;line-height:1;direction:ltr}
+.wx .s1{font-size:16px;opacity:.7;font-weight:300}
+.wx .s2{font-size:14px;opacity:.45;font-weight:300;margin-top:4px}
+
+.hello{position:absolute;left:calc(64px + var(--L,0px));top:calc(150px + var(--T,0px));width:520px}
+.hello h1{font-size:36px;font-weight:300;line-height:1.35;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hello h1 span{display:block;opacity:.62}
+.sanad{margin-top:24px;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(14,8,24,.62);box-shadow:inset 0 0 0 1px rgba(255,220,200,.16);
+  width:fit-content;max-width:100%}
+.orb{width:46px;height:46px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff3d8,#ffb37c 45%,#c85a86 100%);box-shadow:0 0 22px rgba(255,170,120,.7)}
+body[data-ph=night] .orb{background:radial-gradient(circle at 35% 30%,#fff,#b8c8ff 45%,#5b6bd6 100%);box-shadow:0 0 22px rgba(150,170,255,.7)}
+body[data-ph=day] .orb{background:radial-gradient(circle at 35% 30%,#fff,#ffe1a8 45%,#ff9a5a 100%)}
+@keyframes breath{50%{transform:scale(1.08)}}
+.sanad .msg{font-size:17px;font-weight:300;line-height:1.4;min-width:0}
+.sanad .act{flex:none;height:48px;padding:0 22px;border-radius:24px;background:var(--ac);color:#241622;font-size:16px;font-weight:500}
+.now{margin-top:14px;display:none;align-items:center;gap:12px;height:56px;padding:0 8px 0 18px;border-radius:28px;background:rgba(14,8,24,.38);box-shadow:inset 0 0 0 1px rgba(255,220,200,.14);width:fit-content;max-width:100%;font-size:16px;font-weight:300;}
+.now.on{display:flex}
+.now .nb{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12)}
+.now span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
+
+.stats{position:absolute;right:calc(64px + var(--R,0px));width:300px;display:flex;flex-direction:column;gap:26px}
+.stat{display:flex;flex-direction:column;gap:9px;text-align:right}
+.stat .l{display:flex;align-items:center;gap:8px;font-size:16px;opacity:.7}
+.stat .l em{font-style:normal;margin-inline-start:auto;font-size:14px;opacity:.7}
+.stat .v{display:flex;align-items:baseline;gap:6px}
+.stat .v b{font-size:48px;font-weight:200;line-height:1;direction:ltr}
+.stat .v small{font-size:18px;font-weight:300;opacity:.7}
+.stat .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.stat .bar i{display:block;height:100%;border-radius:3px;transition:width 1s}
+.stat.low .v b{color:#ff9a8a}
+
+.dock{position:absolute;left:calc(50% + (var(--L,0px) - var(--R,0px)) / 2);bottom:calc(22px + var(--B,0px));transform:translateX(-50%);display:flex;gap:4px;padding:8px;border-radius:32px;background:rgba(16,9,20,.82);
+  box-shadow:inset 0 0 0 1px rgba(255,220,200,.12),0 20px 50px rgba(0,0,0,.45);}
+.dk{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;width:100px;padding:13px 0 11px;border-radius:24px;color:rgba(255,240,230,.8)}
+.dk span{font-size:14px;white-space:nowrap}
+.dk.hot{background:rgba(255,214,170,.15);box-shadow:inset 0 0 0 1px rgba(255,214,170,.3);color:var(--ac)}
+.dk .dot{position:absolute;top:9px;left:24px;width:9px;height:9px;border-radius:50%;background:#7cf5c9;box-shadow:0 0 10px #7cf5c9;display:none}
+.dk.live .dot{display:block}
+body.compact .clock .hm{font-size:140px}
+body.compact .stats{width:250px;gap:20px}
+body.compact .stat .v b{font-size:40px}
+body.compact .hello{width:460px}
+body.compact .hello h1{font-size:30px}
+body.narrow .dk{width:88px}
+body.narrow .dk span{font-size:13px}
+/* شاشات صغيرة: خط أكبر نسبياً ونخفي الزايد */
+body.small .clock .hm{font-size:124px}
+body.small .dock{bottom:calc(12px + var(--B,0px))}
+body.small .stats{gap:14px}
+body.small .stat .v b{font-size:38px}
+body.small .stat{gap:6px}
+body.small .pray{margin-top:10px;height:44px}
+body.small .dk{width:116px;gap:8px;padding:12px 0 10px}
+body.small .dk span{font-size:17px}
+body.small .dk svg{width:31px;height:31px}
+body.tiny .hello{width:440px}
+body.tiny .hello h1{font-size:28px}
+body.small .wx .s1{font-size:20px}
+body.small .wx .s2{font-size:17px}
+body.small .wx .tmp{font-size:54px}
+body.small .sanad{font-size:18px}
+body.small .now{font-size:17px}
+body.small .clock .d1{font-size:24px}
+body.small .clock .d2{font-size:18px}
+body.small .pray{font-size:18px}
+
+/* ===== زجاج ===== */
+.dock{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 55%,rgba(255,255,255,.07)),rgba(18,10,26,.34);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.12),0 22px 54px rgba(0,0,0,.38)}
+.dk{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.05)}
+.dk.hot{background:linear-gradient(180deg,rgba(255,220,180,.32),rgba(255,214,170,.08));box-shadow:inset 0 1px 0 rgba(255,244,228,.6),inset 0 0 0 1px rgba(255,214,170,.38),0 6px 18px rgba(255,190,140,.18)}
+.sanad,.now,.pray{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 55%,rgba(255,255,255,.07)),rgba(14,8,24,.26);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.26)}
+.sanad .act{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),var(--ac);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.25)}
+.now .nb{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.14)}
+
+</style>
+</head>
+<body data-ph="dusk">
+<div class="stage" id="st">
+  <div class="sky"></div>
+  <svg class="stars" viewBox="0 0 1600 500" preserveAspectRatio="none"><g fill="#fff" id="stars"></g></svg>
+  <div class="sunGlow" id="sunGlow"></div>
+  <div class="sun" id="sun"></div>
+  <svg class="dunes" id="dunes" viewBox="0 0 1600 120" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--d1a)" style="stop-color:var(--d1a)"/><stop offset="1" style="stop-color:var(--d1b)"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--d2a)"/><stop offset="1" style="stop-color:var(--d2b)"/></linearGradient>
+    </defs>
+    <path d="M0 40 C160 6 300 16 470 24 C620 30 700 10 860 16 C1040 23 1180 0 1340 6 C1460 12 1540 22 1600 16 L1600 120 L0 120 Z" fill="url(#g1)" opacity=".92"/>
+    <path d="M0 62 C220 34 420 50 640 54 C860 58 1000 40 1220 46 C1400 50 1500 60 1600 54 L1600 120 L0 120 Z" fill="url(#g2)"/>
+  </svg>
+  <div class="floor" id="floor"></div>
+  <div class="hline" id="hline"></div>
+  <div class="pool" id="pool"></div>
+  <img class="refl" id="refl" src="data:," alt="">
+  <div class="shadow" id="shadow"></div>
+  <img class="car" id="car" src="data:," alt="">
+  <div class="carHit" id="carHit"></div>
+
+  <div class="wx" id="wx"><div><div class="s1" id="wx1">—</div><div class="s2" id="wx2"></div></div><div class="tmp" id="wxT">--°</div></div>
+
+  <div class="hello">
+    <h1 id="hello"></h1>
+    <div class="sanad"><button class="orb" id="orb" aria-label="سند"></button><div class="msg" id="sMsg"></div><button class="act" id="sAct"></button></div>
+    <div class="now" id="now"><span id="nowT"></span><button class="nb" id="nowB"></button></div>
+  </div>
+
+  <div class="clock">
+    <div class="t"><span class="hm" id="hm"></span><span class="ap" id="ap"></span></div>
+    <div class="d1" id="d1"></div>
+    <div class="d2" id="d2"></div>
+    <button class="pray" id="pray"></button>
+  </div>
+
+  <div class="stats" id="stats">
+    <!-- تُرسم حسب اختيارك من الإعدادات -->
+  </div>
+
+  <div class="dock" id="dock"></div>
+</div>
+<script>window.CM_T='x';</script>
+<script src="th/core.js"></script>
+<script>
+(function(){
+var E=CM.E, st=E('st');
+CM.stage(st,900,1200,{full:true});
+[].forEach.call(document.querySelectorAll('[data-i]'),function(s){s.outerHTML=CM.ic(s.getAttribute('data-i'),17);});
+
+/* نجوم */
+var g='';for(var i=0;i<70;i++){var x=(i*373)%1600,y=(i*197)%480,r=(i%5===0?1.3:.8);g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" opacity="'+(.25+((i*7)%10)/14)+'"/>';}
+E('stars').innerHTML=g;
+
+/* المشهد حسب المقاس: نقيس المساحة الفعلية ونوزّع العناصر بدون ما يغطي شي شي */
+function vis(id,on){var e=E(id);if(e)e.style.display=on?'':'none';}
+function box(e){return{l:e.offsetLeft,t:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight,r:e.offsetLeft+e.offsetWidth,b:e.offsetTop+e.offsetHeight};}
+function layout(){
+  var W=CM.W,H=CM.H,L=CM.L||0,R=CM.R||0,T=CM.T||0,B=CM.B||0,sm=document.body.classList.contains('small');
+  var gap=sm?14:22,mx=sm?40:64;
+  /* الأعمدة */
+  var wx=E('wx'),hel=document.querySelector('.hello'),clk=document.querySelector('.clock'),stt=E('stats'),dk=E('dock');
+  wx.style.left=hel.style.left=(L+mx)+'px';clk.style.right=stt.style.right=(R+mx)+'px';
+  /* أزرار Android Auto فوق تكون في الزاوية: نبعد الساعة بس، والباقي يبدأ من فوق بدون فراغ */
+  wx.style.top=(sm?18:44)+'px';clk.style.top=(Math.min(T,sm?70:90)+(sm?10:30))+'px';
+  var wb=wx.style.display==='none'||!wx.offsetHeight?{b:(sm?18:44),r:L+mx}:box(wx);
+  hel.style.top=(wb.b+(sm?14:40))+'px';
+  vis('now',true);E('sAct').parentNode.style.display='';
+  var dTop=dk.offsetTop;
+  /* لو ما فيه مكان: نخفي الإذاعة الصغيرة ثم اقتراح سند */
+  if(box(hel).b>dTop-gap){vis('now',false);}
+  if(box(hel).b>dTop-gap){E('sAct').parentNode.style.display='none';}
+  vis('pray',true);
+  var cb=box(clk);if(cb.b>dTop-gap){vis('pray',false);cb=box(clk);}
+  /* المؤشرات تحت الساعة وبقدر المساحة */
+  stt.style.display='';stt.style.top=(cb.b+(sm?14:26))+'px';
+  var items=[].slice.call(stt.children);items.forEach(function(x){x.style.display='';});
+  for(var k=items.length-1;k>=0&&box(stt).b>dTop-gap;k--)items[k].style.display='none';
+  var sb=box(stt),showStats=items.some(function(x){return x.style.display!=='none';});
+  if(!showStats)stt.style.display='none';
+  var hb=box(hel),leftR=Math.max(hb.r,wb.r||0),rightL=Math.min(cb.l,showStats?sb.l:1e9),rightB=Math.max(cb.b,showStats?sb.b:0);
+  /* السيارة: بين العمودين أو تحتهم، اللي يعطيها مساحة أكبر */
+  var asp=461/900,bot=dTop-(sm?6:12);
+  function fit(x0,x1,y0){var bw=x1-x0,bh=bot-y0;if(bw<120||bh<60)return null;var w=Math.min(bw,bh/asp,900);return{w:w,x:x0+(bw-w)/2};}
+  var a=fit(leftR+gap,rightL-gap,(sm?40:90)),b=fit(L+mx,W-R-mx,Math.max(hb.b,rightB)+gap),c=(a&&(!b||a.w>=b.w))?a:b;
+  var cw,left;
+  if(c){cw=Math.round(c.w);left=Math.round(c.x);}else{cw=0;left=-9999;}
+  ['car','refl','shadow','pool','carHit'].forEach(function(id){vis(id,cw>=150);});
+  var ch=cw*asp,top=Math.round(bot-ch),wheel=Math.round(top+ch*.84),hz=wheel-60;
+  E('dunes').style.top=(hz-62)+'px';E('dunes').style.height='124px';
+  E('floor').style.top=(hz+60)+'px';E('hline').style.top=(hz+60)+'px';
+  setBox('car',left,top,cw);setBox('refl',left,Math.round(wheel-(ch-ch*.84)),cw);
+  var sh=E('shadow');sh.style.left=(left+cw*.06)+'px';sh.style.top=(wheel-24)+'px';sh.style.width=(cw*.88)+'px';sh.style.height='46px';
+  var p=E('pool');p.style.left=(left+cw*.03)+'px';p.style.top=(wheel-110)+'px';p.style.width=(cw*.95)+'px';p.style.height='220px';
+  var hit=E('carHit');hit.style.left=left+'px';hit.style.top=(top+ch*.1)+'px';hit.style.width=cw+'px';hit.style.height=(ch*.75)+'px';
+  CM.hz=hz;CM.free={l:leftR,r:Math.min(cb.l,rightL),t:0,carTop:cw>=150?top:bot,carL:left,carR:left+cw};placeSun();
+}
+function setBox(id,l,t,w){var e=E(id);e.style.left=l+'px';e.style.top=t+'px';e.style.width=w+'px';}
+/* الشمس/القمر: في الفراغ بين الطقس والساعة، وما تغطي أي كلام */
+function placeSun(){
+  var ph=document.body.getAttribute('data-ph'),s=E('sun'),gl=E('sunGlow'),hz=CM.hz||560,f=CM.free||{l:300,r:900,t:0,carTop:600},sz,x,y,bg,sh,gs,gc;
+  if(ph==='day'){sz=110;bg='radial-gradient(circle,#fffef6,#fff4cf 60%,#ffe6a0)';sh='0 0 80px 30px rgba(255,250,220,.6)';gs=520;gc='rgba(255,252,230,.45)';}
+  else if(ph==='night'){sz=96;bg='radial-gradient(circle at 38% 35%,#ffffff,#e8edff 55%,#c7d0f0)';sh='0 0 60px 14px rgba(190,205,255,.35)';gs=420;gc='rgba(170,190,255,.18)';}
+  else{sz=150;bg='radial-gradient(circle,#fff7e2 0%,#ffd9a0 55%,#ffb27a 100%)';sh='0 0 90px 24px rgba(255,200,140,.55)';gs=600;gc=ph==='dawn'?'rgba(255,220,170,.55)':'rgba(255,180,120,.6)';}
+  var room=f.r-f.l-60;
+  if(room<sz){sz=Math.max(0,Math.min(sz,room));}
+  if(ph==='day'||ph==='night'){y=f.t+(document.body.classList.contains('small')?16:40);}
+  else{y=Math.min(hz-sz*.8,f.carTop-sz*.5);}
+  x=f.l+(f.r-f.l)/2-sz/2;
+  s.style.display=sz<40?'none':'';
+  s.style.width=s.style.height=sz+'px';s.style.left=x+'px';s.style.top=y+'px';s.style.background=bg;s.style.boxShadow=sh;
+  gl.style.width=gl.style.height=gs+'px';gl.style.left=(x+sz/2-gs/2)+'px';gl.style.top=(y+sz/2-gs/2)+'px';gl.style.background='radial-gradient(circle,'+gc+',transparent 62%)';
+}
+CM.on('fit',function(){setTimeout(layout,0);});
+var relay=function(){clearTimeout(relay.t);relay.t=setTimeout(layout,30);};
+
+/* الدوك */
+var DOCK=[['map','الخرائط',CM.askNav],['play','يوتيوب',CM.youtube],['globe','المتصفح',CM.web],['quran','القرآن',function(){CM.open('radio');},'q'],
+  ['mosque','الصلاة',function(){CM.open('prayer');}],['hands','الأذكار',function(){CM.open('athkar');}],['road','الطريق',function(){CM.open('road');}],['phone','عكس الجوال',CM.mirror],['spark','سند',CM.ai],['gear','الإعدادات',function(){CM.open('settings');}]];
+E('dock').innerHTML=DOCK.map(function(d,i){return '<button class="dk" data-d="'+i+'"'+(d[3]?' id="dkQ"':'')+'><i class="dot"></i>'+CM.ic(d[0],27)+'<span>'+d[1]+'</span></button>';}).join('');
+[].forEach.call(document.querySelectorAll('.dk'),function(b){CM.tap(b,function(){DOCK[+b.getAttribute('data-d')][2]();});});
+CM.fitDock(E('dock'),DOCK,'data-d');
+
+/* الوقت والتاريخ والصلاة */
+function minute(){
+  var t=CM.time();E('hm').textContent=CM.n(t.hh+':'+t.mm);E('ap').textContent=t.h12?t.apLong:'';
+  E('d1').textContent=CM.gDate();E('d2').textContent=CM.hDate();
+  var nx=CM.next(),cur=CM.current();
+  E('pray').innerHTML=CM.ic('mosque',22)+(cur?'<span>حان وقت <b>'+cur.n+'</b></span>':nx?'<span><b>'+nx.n+'</b> '+CM.hm(nx.t)+' · '+CM.inText(nx.min)+'</span>':'');
+  var ph=CM.phase();if(document.body.getAttribute('data-ph')!==ph){document.body.setAttribute('data-ph',ph);placeSun();}
+  hello();sanad();
+}
+CM.on('minute',function(){minute();relay();});CM.on('prayers',function(){minute();relay();});
+CM.tap('pray',function(){CM.open('prayer');});
+
+function hello(){
+  var u=CM.userName(),c=CM.carName();
+  E('hello').innerHTML=CM.esc(CM.greet())+'،<span>'+CM.esc(c)+' جاهز'+(/ة$/.test(c)?'ة':'')+' للطريق.</span>';
+}
+CM.on('names',hello);
+
+/* سند: اقتراح حسب الحالة */
+var sAct=null;
+function sanad(){
+  var c=CM.car(),nx=CM.next(),cur=CM.current(),m,a,f;
+  if(c.fuel!==null&&c.fuel<=15){m='سند: الوقود '+CM.n(c.fuel)+'% — أدلّك على أقرب محطة؟';a='دلّني';f=function(){CM.nav('محطة وقود');};}
+  else if(cur){m='سند: حان وقت صلاة '+cur.n+'، أدلّك على أقرب مسجد؟';a='مسجد قريب';f=function(){CM.nav('مسجد');};}
+  else if(nx&&nx.min<=25){m='سند: باقي '+CM.inText(nx.min).replace('بعد ','')+' على '+nx.n;a='مسجد قريب';f=function(){CM.nav('مسجد');};}
+  else if(!CM.radio.st.playing){m='سند: أشغّل لك إذاعة القرآن الكريم؟';a='شغّل';f=function(){CM.radioPlay(CM.radio.st.id||(CM.radio.list[0]||{}).id);};}
+  else{m='سند: اضغط وتكلّم، أنا أسمعك';a='تكلّم';f=CM.ai;}
+  E('sMsg').textContent=m;E('sAct').textContent=a;sAct=f;
+}
+CM.tap('sAct',function(){if(sAct)sAct();});CM.tap('orb',CM.ai);
+
+/* الإذاعة */
+function radio(){
+  var s=CM.radio.st,on=!!s.id;E('now').className='now'+(on?' on':'');
+  E('nowT').textContent=(s.buffering?'يتحمّل · ':s.playing?'يُبث الآن · ':'متوقف · ')+CM.radioName();
+  E('nowB').innerHTML=CM.ic(s.playing?'pause':'playf',20,2);
+  var q=E('dkQ');if(q)q.className='dk'+(s.playing?' live':'');
+  sanad();
+}
+CM.on('radio',function(){radio();relay();});CM.on('radios',function(){radio();relay();});
+CM.tap('nowB',CM.radioToggle);CM.tap('nowT',function(){CM.open('radio');});
+
+/* الطقس */
+CM.on('wx',function(w){E('wx').style.display='flex';E('wxT').textContent=CM.n(w.t)+'°';E('wx1').textContent=w.city+' · '+w.txt;
+  E('wx2').textContent=(w.hi!==null?'العظمى '+CM.n(w.hi)+'° · الصغرى '+CM.n(w.lo)+'°':'');relay();});
+
+/* السيارة */
+function setStat(id,v,unit,pct,low){var b=E(id);b.querySelector('b').textContent=v===null?'--':CM.n(v);b.querySelector('.bar i').style.width=(pct===null?0:Math.max(2,Math.min(100,pct)))+'%';b.className='stat'+(low?' low':'');}
+CM.on('car',function(c){
+  renderStats();sanad();hello();relay();
+});
+CM.tap('carHit',function(){CM.open('car');});
+var SCOL={fuel:'#ffb27a',battery:'#9ff0d4',range:'#f0d9ff',speed:'#ffd98a',odo:'#bcd4ff',trip:'#a8e6ff',drive:'#ffc4e1'},statSig='';
+function renderStats(){
+  var box=E('stats'),L=CM.statList(),sig=L.map(function(x){return x.k;}).join(',');
+  if(sig!==statSig){statSig=sig;
+    box.innerHTML=L.map(function(x){return '<button class="stat" data-st="'+x.k+'"><div class="l">'+CM.ic(x.icon,17)+'<span>'+x.label+'</span><em></em></div><div class="v"><b>--</b><small>'+x.unit+'</small></div><div class="bar"><i style="background:linear-gradient(270deg,'+SCOL[x.k]+',rgba(255,255,255,0))"></i></div></button>';}).join('');
+    [].forEach.call(box.querySelectorAll('.stat'),function(b){CM.tap(b,function(){CM.open('car');});});}
+  L.forEach(function(x){var b=box.querySelector('[data-st="'+x.k+'"]');if(!b)return;b.querySelector('b').textContent=x.v===null?'--':CM.n(x.v);
+    b.querySelector('.bar i').style.width=(x.pct===null?0:Math.max(2,Math.min(100,x.pct)))+'%';b.className='stat'+(x.low?' low':'');});
+}
+CM.on('prefs',function(){renderStats();relay();});
+
+CM.start();layout();setTimeout(layout,400);
+})();
+</script>
+</body>
+</html>
