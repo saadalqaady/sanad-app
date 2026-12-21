@@ -1,7 +1,7 @@
 {
-  "version": "5.7",
-  "code": 57,
-  "notes": "جديد: صفحة بداية للمتصفح فيها البحث والتواصل وأخبار المملكة والطقس.",
-  "pub": {"url": "https://raw.githubusercontent.com/saadalqaady/sanad-app/main/Sanad.apk", "size": 4865818},
+  "version": "5.8",
+  "code": 58,
+  "notes": "جديد: المتصفح بدون إعلانات ولا نوافذ منبثقة، وصفحة بداية فيها مواقعك.",
+  "pub": {"url": "https://raw.githubusercontent.com/saadalqaady/sanad-app/main/Sanad.apk", "size": 4874138},
   "full": {"url": "", "size": 0}
 }
