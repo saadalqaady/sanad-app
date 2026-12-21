@@ -88,6 +88,12 @@ nav.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .hstage .floor{position:absolute;inset:auto 6% 20px 6%;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(127,168,255,.35),transparent);filter:blur(18px);z-index:-1}
 .hstage .cap{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 0;color:var(--mute);font-size:15px}
 .hstage .cap i{width:8px;height:8px;border-radius:50%;background:#5BE49B;box-shadow:0 0 10px #5BE49B}
+.thchips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:22px}
+.thchips button{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--ui);color:var(--ink);border:0;cursor:pointer;padding:11px 16px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px rgba(255,255,255,.1)}
+.thchips button i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.thchips button[aria-pressed="true"]{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(220,230,255,.85));color:#0F1733;box-shadow:inset 0 1px 0 #fff,0 6px 18px -6px rgba(127,168,255,.7)}
+@media (max-width:640px){.thchips button{font-size:13px;padding:9px 12px;gap:6px}}
 .hstage .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
 
 /* أزرار زجاجية */
@@ -448,7 +454,14 @@ footer b{color:var(--ink);font-weight:600}
           <iframe id="appframe" title="شاشة سند الحقيقية" src="about:blank" sandbox="allow-scripts allow-same-origin" loading="eager"></iframe>
         </div>
         <div class="floor" aria-hidden="true"></div>
-        <p class="cap"><i aria-hidden="true"></i> هذي شاشة سند نفسها، بنفس الوقت والصلاة والطقس. جرّب تضغط أزرارها.</p>
+        <div class="thchips" role="group" aria-label="ثيمات سند">
+          <button data-th="horizon"><i style="background:linear-gradient(180deg,#141538,#5a2f5e 55%,#f39a72)"></i>الأفق</button>
+          <button data-th="aurora"><i style="background:radial-gradient(circle at 80% 10%,#46dcc8,transparent 60%),radial-gradient(circle at 10% 80%,#8264ff,transparent 60%),#0a0d22"></i>الشفق</button>
+          <button data-th="volt"><i style="background:linear-gradient(90deg,#dfe3e8 0 58%,#f4f5f7 58%)"></i>الكهربائي</button>
+          <button data-th="editorial"><i style="background:linear-gradient(135deg,#f1ece2 60%,#1b1814 60%,#1b1814 64%,#c2491b 64%)"></i>الحبر</button>
+          <button data-th="calm"><i style="background:radial-gradient(circle at 50% 110%,#2a3a5a,#101826 60%)"></i>الهادئ</button>
+        </div>
+        <p class="cap"><i aria-hidden="true"></i> هذي شاشة سند نفسها، بنفس الوقت والصلاة والطقس. اختر الثيم وجرّب تضغط أزرارها.</p>
       </div>
     </div>
   </div>
@@ -704,12 +717,21 @@ footer b{color:var(--ink);font-weight:600}
     const k=w/VW; fr.style.transform='scale('+k+')'; box.style.height=Math.round(VH*k)+'px';}
   fit(); addEventListener('resize',fit);
   try{['intro:off','car_name:السيارة','car_img:none','wake:0'].forEach(p=>{const [k,v]=p.split(':');localStorage.setItem('cm_'+k,v)});}catch(e){}
+  const THS=['horizon','aurora','volt','editorial','calm'];
+  const curTh=()=>{let t='horizon';try{t=localStorage.getItem('cm_ui_theme')||t;}catch(e){} return THS.includes(t)?t:'horizon';};
+  const thFile=t=>'app/'+t+'.html';
+  function markTh(t){$$('.thchips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t));}
+  function loadTh(t){try{localStorage.setItem('cm_ui_theme',t);}catch(e){} markTh(t); fr.src=thFile(t);}
+  $$('.thchips button').forEach(b=>b.addEventListener('click',()=>loadTh(b.dataset.th)));
   fr.addEventListener('load',()=>{
     if(fr.src==='about:blank'||!fr.contentWindow) return;
+    // لو تغيّر الثيم من إعدادات الشاشة نفسها، نفتح ملفه
+    const want=curTh(); if(!fr.src.endsWith(thFile(want))){ markTh(want); fr.src=thFile(want); return; }
+    markTh(want);
     const w=fr.contentWindow, d=fr.contentDocument; $('.loading',box)&&$('.loading',box).remove();
     try{
       const st=d.createElement('style');
-      st.textContent='#car,#refl,#pool,#carw,#cm-carask,.pool,.refl,.car{display:none!important}body{cursor:default}';
+      st.textContent='#car,#refl,#pool,#carw img,#cm-carask,.pool,.refl,.car,.img img,.shots{display:none!important}body{cursor:default}';
       d.head.appendChild(st);
       const go=f=>()=>{showF(f);$('#features').scrollIntoView({behavior:reduce?'auto':'smooth'});};
       if(w.CM){w.CM.go=u=>{(/youtube/.test(u)?go('yt'):/maps|map/.test(u)?go('map'):()=>{})();};
@@ -718,7 +740,7 @@ footer b{color:var(--ink);font-weight:600}
     }catch(e){}
   });
   // نحمّل الشاشة بعد ما تجهز الصفحة
-  requestAnimationFrame(()=>{fr.src='app/horizon.html';});
+  requestAnimationFrame(()=>{const t=curTh(); markTh(t); fr.src=thFile(t);});
 
   /* المميزات */
   const F={
