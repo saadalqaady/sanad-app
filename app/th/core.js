@@ -189,7 +189,7 @@ function loadCar() {
   if (N) { try { CM.D = JSON.parse(N.carData(T) || '{}'); } catch (e) { CM.D = {}; } }
   else CM.D = { demo: true, supported: true, permFuel: true, permSpeed: true, permMileage: true, ts: Date.now(),
     fuel: { v: 68, st: 1 }, battery: { v: 82, st: 1 }, range: { v: 742000, st: 1 }, low: { v: false, st: 1 }, speed: { v: 0, st: 1 },
-    odo: { v: 18450, st: 1 }, make: { v: 'JETOUR', st: 1 }, modelName: { v: 'T2 i-DM', st: 1 }, year: { v: 2026, st: 1 } };
+    odo: { v: 18450, st: 1 }, make: { v: '', st: 1 }, modelName: { v: '', st: 1 }, year: { v: 2026, st: 1 } };
 }
 
 /* ---------------------------------------------------------------- الأسماء */
@@ -413,7 +413,8 @@ CM.say = function (t) { if (N) { readingIn = openName || 'home'; call('speak', t
 /* لو طلعت من النافذة اللي بدأت منها القراءة، نوقف الصوت */
 function stopReadingIf(next) { if (readingIn && readingIn !== next) { readingIn = null; if (N) call('speakStop'); } }
 CM.youtube = function () { CM.go("https://m.youtube.com/"); };
-CM.web = function () { CM.go('https://www.google.com'); };
+CM.WEB = 'https://start.carmirror.app/web';
+CM.web = function () { CM.go(CM.WEB); };
 var askCb = {}, askN = 0;
 CM.askText = function (hint, init, cb) {
   if (N && typeof N.askText === 'function') { var id = 'a' + (++askN); askCb[id] = cb; call('askText', hint, init || '', id); }
